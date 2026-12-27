@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
+import { groupResources, INITIALLY_OPEN, SHELF, type GroupName } from './collections';
 import { FeaturedArt } from './FeaturedArt';
 import { copyText, selectText, useEdits, useFavorites, useToast } from './hooks';
 import { ChevronIcon, CloseIcon, Detail, IndexIcon, PrimaryAction, SearchIcon, ShelfIcon, StarButton, StarIcon, Toast, type Actions } from './parts';
@@ -8,6 +9,15 @@ type View = 'shelf' | 'index';
 const VIEW = 'promptshelf-view';
 const quiet = { preventScroll: true };
 
+/** A copy of `set` with `name` present or absent, or `set` itself if nothing changes. */
+function withName(set: ReadonlySet<GroupName>, name: GroupName, present: boolean) {
+  if (set.has(name) === present) return set;
+  const next = new Set(set);
+  if (present) next.add(name);
+  else next.delete(name);
+  return next;
+}
+
 // Layout effects cannot run while the page is prerendered.
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -16,6 +26,8 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState('');
   const [only, setOnly] = useState(false);
+  const [expanded, setExpanded] = useState<ReadonlySet<GroupName>>(() => new Set(INITIALLY_OPEN));
+  const [collapsed, setCollapsed] = useState<ReadonlySet<GroupName>>(new Set()); // Closed within the current results only.
   const [shown, setShown] = useState<Resource | null>(null); // Stays set while the drawer slides out.
   const [open, setOpen] = useState(false);
   const { valuesOf, setValues } = useEdits(resources);
@@ -31,10 +43,12 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const opener = useRef<string | null>(null);
   const selectOnOpen = useRef(false);
   const refocusStar = useRef(false);
+  const jumpTo = useRef<GroupName | null>(null);
 
   const index = useMemo(() => new Map(resources.map((r) => [r.id, searchText(r)])), [resources]);
   const saved = favorites.filter((id) => index.has(id));
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const filtering = only || words.length > 0;
   const list = resources.filter((r) => (!only || saved.includes(r.id)) && words.every((w) => index.get(r.id)!.includes(w)));
 
   useEffect(() => {
@@ -68,8 +82,17 @@ export default function Library({ resources }: { resources: Resource[] }) {
   useBrowserLayoutEffect(() => {
     if (!refocusStar.current) return;
     refocusStar.current = false;
-    (main.current!.querySelector<HTMLElement>('.star') ?? onlyButton.current)?.focus(quiet);
+    (main.current!.querySelector<HTMLElement>('details[open] .star') ?? onlyButton.current)?.focus(quiet);
   }, [favorites]);
+
+  // "View all" lands on its group. scroll-padding-top keeps the heading clear of the sticky header.
+  useBrowserLayoutEffect(() => {
+    if (!jumpTo.current) return;
+    const summary = main.current!.querySelector<HTMLElement>(`[data-group="${CSS.escape(jumpTo.current)}"] > summary`);
+    jumpTo.current = null;
+    summary?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    summary?.focus(quiet);
+  }, [view]);
 
   const top = () => scrollTo({ top: 0, behavior: 'instant' });
   const show = (resource: Resource) => {
@@ -77,9 +100,21 @@ export default function Library({ resources }: { resources: Resource[] }) {
     setShown(resource);
     setOpen(true);
   };
+  // Results always start open. The groups chosen while browsing are kept apart and return afterwards.
   const search = (value: string) => {
     setQuery(value);
+    setCollapsed(new Set());
     top();
+  };
+  const filterFavorites = (value: boolean) => {
+    setOnly(value);
+    setCollapsed(new Set());
+    top();
+  };
+  const isOpen = (name: GroupName) => (filtering ? !collapsed.has(name) : expanded.has(name));
+  const setGroup = (name: GroupName, open: boolean) => {
+    if (filtering) setCollapsed((set) => withName(set, name, !open));
+    else setExpanded((set) => withName(set, name, open));
   };
   const changeView = (next: View) => {
     try {
@@ -94,6 +129,14 @@ export default function Library({ resources }: { resources: Resource[] }) {
       matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : [{ opacity: 0, transform: 'translateY(6px)' }, {}],
       { duration: 350, easing: 'ease-out' },
     );
+  };
+
+  const viewAll = (name: GroupName) => {
+    search('');
+    filterFavorites(false);
+    setExpanded((set) => withName(set, name, true));
+    jumpTo.current = name;
+    changeView('index');
   };
 
   const actions: Actions = {
@@ -143,7 +186,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const moveRow = (e: ReactKeyboardEvent<HTMLElement>) => {
     if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || !(e.target as HTMLElement).matches('.row .open')) return;
     e.preventDefault();
-    const rows = [...e.currentTarget.querySelectorAll<HTMLElement>('.row .open')];
+    const rows = [...e.currentTarget.querySelectorAll<HTMLElement>('details[open] .row .open')];
     rows[rows.indexOf(e.target as HTMLElement) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
   };
 
@@ -166,7 +209,11 @@ export default function Library({ resources }: { resources: Resource[] }) {
     </div>
   );
 
-  const featured = list.filter((r) => r.featured);
+  const featured = resources.filter((r) => r.featured);
+  const sections = SHELF.map(({ group, ids }) => ({
+    group,
+    picks: ids.flatMap((id) => resources.find((r) => r.id === id) ?? []),
+  })).filter((s) => s.picks.length > 0);
   const term = query.trim();
 
   return (
@@ -182,7 +229,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
           <button type="button" aria-pressed={view === 'shelf'} aria-label="Shelf" title="Shelf" onClick={() => changeView('shelf')}><ShelfIcon /><span>Shelf</span></button>
           <button type="button" aria-pressed={view === 'index'} aria-label="Index" title="Index" onClick={() => changeView('index')}><IndexIcon /><span>Index</span></button>
         </div>
-        <button type="button" ref={onlyButton} className="btn only" aria-pressed={only} aria-label={`Show favorites only, ${saved.length} saved`} title="Show favorites only" onClick={() => { setOnly(!only); top(); }}>
+        <button type="button" ref={onlyButton} className="btn only" aria-pressed={only} aria-label={`Show favorites only, ${saved.length} saved`} title="Show favorites only" onClick={() => filterFavorites(!only)}>
           <StarIcon /><span>{saved.length}</span>
         </button>
       </header>
@@ -193,46 +240,63 @@ export default function Library({ resources }: { resources: Resource[] }) {
             <h2>{term ? `No matches for “${term}”` : only ? 'No favorites yet' : 'No prompts yet'}</h2>
             <p className="d">{term ? (only ? 'You are searching favorites only.' : 'Try a shorter word, such as “test”.') : only ? 'Select the star on a prompt to keep it here.' : 'Published prompts will appear here.'}</p>
             {(term || only) && (
-              <button type="button" className="btn main" onClick={() => { search(''); setOnly(false); input.current?.focus(quiet); }}>Show all prompts</button>
+              <button type="button" className="btn main" onClick={() => { search(''); filterFavorites(false); input.current?.focus(quiet); }}>Show all prompts</button>
             )}
           </div>
-        ) : view === 'shelf' ? (
+        ) : view === 'shelf' && !filtering ? (
           <div className="shelf">
-            <h2>Prompts, workflows, and skills</h2>
             {featured.length > 0 && (
-              <div className="pair">
-                {featured.map((r) => (
-                  <article className={`card feat ${r.featured === 'review' ? 'a' : 'b'}`} key={r.id}>
-                    <div className="art"><FeaturedArt name={r.featured!} /></div>
-                    <div className="body">
+              <>
+                <h2>Featured</h2>
+                <div className="pair">
+                  {featured.map((r) => (
+                    <article className={`card feat ${r.featured === 'review' ? 'a' : 'b'}`} key={r.id}>
+                      <div className="art"><FeaturedArt name={r.featured!} /></div>
+                      <div className="body">
+                        <h3><a {...openProps(r)}>{r.title}</a></h3>
+                        <p className="d">{r.description}</p>
+                        {cardActions(r)}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+            {sections.map(({ group, picks }) => (
+              <section key={group}>
+                <div className="head">
+                  <h2>{group}</h2>
+                  <button type="button" aria-label={`View all ${group}`} onClick={() => viewAll(group)}>View all <span aria-hidden="true">→</span></button>
+                </div>
+                <div className="rest">
+                  {picks.map((r) => (
+                    <article className="card" key={r.id}>
                       <h3><a {...openProps(r)}>{r.title}</a></h3>
                       <p className="d">{r.description}</p>
                       {cardActions(r)}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-            <div className="rest">
-              {list.filter((r) => !r.featured).map((r) => (
-                <article className="card" key={r.id}>
-                  <h3><a {...openProps(r)}>{r.title}</a></h3>
-                  <p className="d">{r.description}</p>
-                  {cardActions(r)}
-                </article>
-              ))}
-            </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         ) : (
-          <div className="rows">
-            {list.map((r) => (
-              <div className="item" key={r.id}>
-                <div className="row">
-                  <a {...openProps(r)}><ChevronIcon /><b>{r.title}</b><span className="sum">{r.description}</span><small>{r.category}</small></a>
-                  <PrimaryAction resource={r} actions={actions} />
-                  <StarButton resource={r} actions={actions} />
+          <div className="groups">
+            {groupResources(list).map(({ name, items }) => (
+              <details key={name} data-group={name} open={isOpen(name)} onToggle={(e) => setGroup(name, e.currentTarget.open)}>
+                <summary><ChevronIcon /><h2>{name}</h2><small>{items.length}</small></summary>
+                <div className="rows">
+                  {items.map((r) => (
+                    <div className="item" key={r.id}>
+                      <div className="row">
+                        <a {...openProps(r)}><ChevronIcon /><b>{r.title}</b><span className="sum">{r.description}</span></a>
+                        <PrimaryAction resource={r} actions={actions} />
+                        <StarButton resource={r} actions={actions} />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              </details>
             ))}
           </div>
         )}

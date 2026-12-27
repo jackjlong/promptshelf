@@ -61,7 +61,10 @@ h3,.d,.detail .title{overflow-wrap:anywhere}
 
 /* Shelf */
 .shelf{padding:26px calc(24px + var(--edge)) 32px}
-.shelf h2{font-size:32px;margin-bottom:24px}
+.shelf h2{font-size:25px;margin-bottom:18px}
+.head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 15px}
+.head h2{font-size:22px;margin:0}
+.head button{padding:6px 0;border-radius:6px;font-size:14px;color:var(--mut)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
 .pair .card:only-child{grid-column:1/-1}
 .feat{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
@@ -97,14 +100,22 @@ h3,.d,.detail .title{overflow-wrap:anywhere}
 .rest .acts{margin-top:auto;padding-top:12px}
 
 /* Index */
-.rows{padding:8px calc(16px + var(--edge)) 24px}
+.groups{padding:12px calc(24px + var(--edge)) 24px}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:13px;padding:19px 0;border-radius:10px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:18px;font-weight:550;letter-spacing:-.025em}
+summary small{margin-left:auto;padding-right:12px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--mut)}
+summary .chev{transition:transform .15s}
+[open]>summary .chev{transform:rotate(90deg)}
+.rows{padding:0 0 14px 18px}
 .item+.item{border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:2px;border-radius:10px}
-.row .open{flex:1;min-width:0;height:50px;padding:0 12px 0 8px;display:grid;grid-template-columns:16px minmax(0,4fr) minmax(0,6fr) 84px;align-items:center;gap:14px;border-radius:10px}
+.row .open{flex:1;min-width:0;height:50px;padding:0 12px 0 8px;display:grid;grid-template-columns:16px minmax(0,4fr) minmax(0,6fr);align-items:center;gap:14px;border-radius:10px}
 .row .open:focus-visible{outline-offset:-2px}
 .row .open>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row b{font-size:14px;font-weight:550}
-.row .sum,.row small{font-size:13px;color:var(--mut)}
+.row .sum{font-size:13px;color:var(--mut)}
 .chev{width:16px;height:16px;color:var(--mut)}
 .row .copy,.row .star{width:38px;height:38px;min-width:0;padding:0;border-radius:10px;background:none;color:var(--mut)}
 .row .star[aria-pressed=true]{color:var(--accent)}
@@ -163,6 +174,7 @@ h3,.d,.detail .title{overflow-wrap:anywhere}
  .btn:not(.main):hover{background:color-mix(in srgb,var(--ink) 11%,var(--soft))}
  .only[aria-pressed=true]:hover{background:var(--ink)}
  .star:hover{color:var(--ink)}
+ .head button:hover{color:var(--accent)}
  .feat:hover .art svg{transform:translate(-5px,-4px)}
  .rest .card:hover h3{color:var(--accent)}
  .row:hover{background:var(--soft)}
@@ -178,16 +190,16 @@ h3,.d,.detail .title{overflow-wrap:anywhere}
  @media(hover:hover){.rest .card:hover{background:var(--card-hi)}.rest .card:hover h3{color:inherit}}
 }
 @media (min-width:600px) and (max-width:920px){
- .row .open{grid-template-columns:16px minmax(0,1fr) 84px}.row .sum{display:none}
+ .row .open{grid-template-columns:16px minmax(0,1fr)}.row .sum{display:none}
 }
 @media (max-width:599px){
  .switch{border-radius:14px}.switch i,.switch button{border-radius:11px}
  .switch button{width:42px;padding:0}.switch span{display:none}
  .app header{grid-template-columns:1fr auto auto;gap:12px 10px;padding:14px 16px 12px}
  .search{grid-row:2;grid-column:1/-1;max-width:none;padding:0}.search .ic{left:13px}
- .shelf{padding:14px 16px 24px}.shelf h2{font-size:27px;margin-bottom:18px}
+ .shelf{padding:14px 16px 24px}
  .pair,.rest{grid-template-columns:1fr}
- .rows{padding:6px 8px 20px}.row .open{grid-template-columns:16px minmax(0,1fr);gap:10px}.row .sum,.row small{display:none}
+ .groups{padding:6px 16px 20px}.rows{padding-left:0}.row .open{grid-template-columns:16px minmax(0,1fr);gap:10px}.row .sum{display:none}
  .sheet{inset:auto 8px 8px;width:auto;max-width:none;max-height:88%;padding:22px 20px 18px;border-radius:28px;transform:translateY(60px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}

@@ -31,7 +31,7 @@ Explain what {{function}} does, including its inputs, output, and side effects.
 | `title` | Yes | Short name |
 | `description` | Yes | One-sentence summary |
 | `type` | Yes | `prompt`, `workflow`, or `skill` |
-| `category` | Yes | One category, such as `Debug` |
+| `category` | Yes | One category, such as `Debug`. [`collections.ts`](../src/components/collections.ts) maps it to an Index group; unlisted categories appear under Other |
 | `tags` | Yes | List of unique tags, or `[]` |
 | `tools` | Yes | Tools the resource is specific to, or `[]` if it is not tied to one |
 | `source` | Required for links and third-party text, optional for original PromptShelf methods | Full `https://` URL without a username or password |

@@ -1,4 +1,5 @@
 ---
+import { groupResources } from '../components/collections';
 import Library from '../components/Library';
 import { getPublished } from '../components/published';
 import Layout from '../layouts/Layout.astro';
@@ -11,4 +12,17 @@ const resources = await getPublished();
     try { if (localStorage.getItem('promptshelf-view') === 'index') document.documentElement.classList.add('to-index'); } catch {}
   </script>
   <Library client:load resources={resources} />
+  <!-- Shelf shows a selection and Index needs JavaScript, so list everything without it. -->
+  <noscript>
+    <div class="app">
+      <div class="shelf">
+        {groupResources(resources).map(({ name, items }) => (
+          <section>
+            <div class="head"><h2>All {name}</h2></div>
+            {items.map((r) => <p><a href={r.href}>{r.title}</a></p>)}
+          </section>
+        ))}
+      </div>
+    </div>
+  </noscript>
 </Layout>
