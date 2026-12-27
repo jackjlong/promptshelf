@@ -4,7 +4,7 @@ description: "Queries read-only product signals for a chosen time window and sav
 type: "workflow"
 category: "Product"
 tags: ["analytics", "reporting", "monitoring"]
-tools: ["Compound Engineering", "Coding agents"]
+tools: ["Compound Engineering"]
 source: "https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/ce-product-pulse/SKILL.md"
 author: "Every"
 license: "See source"

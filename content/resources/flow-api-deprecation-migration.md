@@ -4,7 +4,7 @@ description: "Plans an API retirement with consumer tiers, deprecation headers, 
 type: "workflow"
 category: "Planning"
 tags: ["api", "deprecation", "migration"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmxso44v5000ll008telr2ynj_api-deprecation-and-consumer-migration-plan-json"
 author: "Fatih Kadir Akın"
 license: "See source"

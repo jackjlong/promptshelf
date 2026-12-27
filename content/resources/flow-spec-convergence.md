@@ -4,7 +4,7 @@ description: "Compares the code with its spec, plan, and tasks, then appends eac
 type: "workflow"
 category: "Planning"
 tags: ["spec-driven", "gap-analysis", "tasks"]
-tools: ["Spec Kit", "Coding agents"]
+tools: ["Spec Kit"]
 source: "https://github.com/github/spec-kit/blob/main/templates/commands/converge.md"
 author: "GitHub"
 license: "See source"

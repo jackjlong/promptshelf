@@ -4,7 +4,7 @@ description: "Moves from root-cause evidence to pattern comparison, a single tes
 type: "workflow"
 category: "Engineering"
 tags: ["debugging", "root-cause", "testing"]
-tools: ["Superpowers", "Coding agents"]
+tools: ["Superpowers"]
 source: "https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md"
 author: "Jesse Vincent"
 license: "See source"

@@ -4,7 +4,7 @@ description: "Splits a change among coding agents only where the work is indepen
 type: "workflow"
 category: "Orchestration"
 tags: ["multi-agent", "git-worktree", "integration"]
-tools: ["Coding agents", "Git"]
+tools: ["Git"]
 source: "https://git-scm.com/docs/git-worktree"
 author: "PromptShelf"
 license: "CC0-1.0"

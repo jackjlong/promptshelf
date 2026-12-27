@@ -4,7 +4,7 @@ description: "Sets canary metrics and rollback limits before a release, compares
 type: "workflow"
 category: "CI"
 tags: ["canary", "deployment", "rollback"]
-tools: ["Any AI assistant", "Monitoring tools"]
+tools: []
 source: "https://sre.google/workbook/canarying-releases/"
 author: "PromptShelf"
 license: "CC0-1.0"

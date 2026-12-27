@@ -4,7 +4,7 @@ description: "Fixes the hypothesis, metrics, and decision rules before launch, t
 type: "workflow"
 category: "Product"
 tags: ["ab-testing", "metrics", "decision-making"]
-tools: ["Any AI assistant", "Analytics tools"]
+tools: []
 source: "https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf"
 author: "PromptShelf"
 license: "CC0-1.0"

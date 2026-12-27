@@ -4,7 +4,7 @@ description: "Builds a measurement harness and baseline, gets approval, then tes
 type: "workflow"
 category: "Engineering"
 tags: ["optimization", "experiments", "benchmarking"]
-tools: ["Compound Engineering", "Coding agents"]
+tools: ["Compound Engineering"]
 source: "https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/ce-optimize/SKILL.md"
 author: "Every"
 license: "See source"

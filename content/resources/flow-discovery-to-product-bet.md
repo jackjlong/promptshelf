@@ -4,7 +4,7 @@ description: "Turns customer evidence into a target opportunity, compares three 
 type: "workflow"
 category: "Product"
 tags: ["discovery", "prioritization", "assumption-testing"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://www.producttalk.org/opportunity-solution-trees/"
 author: "PromptShelf"
 license: "CC0-1.0"

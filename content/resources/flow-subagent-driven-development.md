@@ -4,7 +4,7 @@ description: "Executes a plan with a fresh implementer per task, a spec and qual
 type: "workflow"
 category: "Orchestration"
 tags: ["subagents", "code-review", "implementation"]
-tools: ["Superpowers", "Coding agents"]
+tools: ["Superpowers"]
 source: "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"
 author: "Jesse Vincent"
 license: "See source"

@@ -4,7 +4,7 @@ description: "Tests a prompt, model, or tool change against real failures and ex
 type: "workflow"
 category: "CI"
 tags: ["evals", "regression-testing", "agents"]
-tools: ["Coding agents", "CI system"]
+tools: []
 source: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
 author: "PromptShelf"
 license: "CC0-1.0"
