@@ -54,7 +54,7 @@ Change `status: draft` to `status: published` in the file, then run `npm run val
 
 | Your resource | `access` | `author` | `license` | `source` |
 | --- | --- | --- | --- | --- |
-| Original text you wrote for PromptShelf | `full` | `PromptShelf` | `CC0-1.0` | Omit |
+| Original text you wrote for PromptShelf | `full` | `PromptShelf` | `CC0-1.0` | Optional primary reference for the method |
 | Someone else's text, released under CC0 | `full` | Its creator | `CC0-1.0` | Required |
 | Anything else, or unclear rights | `link` | Its creator | Its stated license, or `See source` | Required |
 

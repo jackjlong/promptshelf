@@ -8,14 +8,13 @@ PromptShelf is in development and has no live site yet.
 
 **Works now, when run locally:**
 
-- Browse published resources as a visual shelf or a compact index, and search them.
+- Browse 100 curated prompts, workflows, and skills as a visual shelf or a compact index, and search them.
 - Fill in placeholders and copy the result, or follow a link to the original source.
 - Save favorites in your browser without an account.
 - Import resources from JSON as drafts, validate them, and publish them by editing a file.
 
 **Planned for launch:**
 
-- 100 curated resources across prompts, workflows, and skills.
 - Filters and more featured collections.
 - Creating and organizing your own prompts by hand.
 - Automated help with discovery and classification. Current checks validate the resource format and flag duplicates, but can miss reworded copies.

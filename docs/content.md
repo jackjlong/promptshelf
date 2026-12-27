@@ -34,7 +34,7 @@ Explain what {{function}} does, including its inputs, output, and side effects.
 | `category` | Yes | One category, such as `Debug` |
 | `tags` | Yes | List of unique tags, or `[]` |
 | `tools` | Yes | Tools the resource is specific to, or `[]` if it is not tied to one |
-| `source` | For `access: link` | Full `https://` URL without a username or password |
+| `source` | Required for links and third-party text, optional for original PromptShelf methods | Full `https://` URL without a username or password |
 | `author` | Yes | Creator's name; `PromptShelf` for originals |
 | `license` | Yes | License name; `CC0-1.0` for originals |
 | `variables` | Yes | Every variable name used in the body, or `[]` |
@@ -42,7 +42,7 @@ Explain what {{function}} does, including its inputs, output, and side effects.
 | `access` | Yes | `full` or `link` |
 | `featured` | No | Illustrated slot: `review` or `trace` |
 
-Omit optional fields that do not apply. Unknown fields are ignored, so check the spelling of optional ones. Each `featured` slot should have only one resource; the schema checks files individually and cannot detect a second one.
+Omit optional fields that do not apply. The prebuild validator rejects unknown fields. Each `featured` slot should have only one resource; the schema checks files individually and cannot detect a second one.
 
 ## Body and access
 
