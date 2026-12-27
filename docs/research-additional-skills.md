@@ -78,3 +78,46 @@ Addy Osmani's [deprecation and migration skill](https://github.com/addyosmani/ag
 ## Before publishing
 
 Have someone other than the author review the entries. For Postgres, that review should cover the remaining rule files.
+
+## Editorial review
+
+Independent review on 2026-12-27 of the entries at `f08f7da`. The reviewer read all six `SKILL.md` files at the commits above and their supporting guidance: the prototype guides, the observability checklist, Sentry's `SOURCES.md` and `SPEC.md`, and all 31 Postgres rule files. Each repository's `main` still matched the reviewed commit, was not archived, and had the stated license. All six entry links loaded. No skill or example was run, so approval means the entry is accurate and suitable to list, not that the skill was tested.
+
+`published` approves an entry for staging on the integration branch. It is not a release decision.
+
+| Entry | Decision | Reason |
+| --- | --- | --- |
+| `skill-agents-md` | Published | Short, checks the repository first, and verifies paths and commands |
+| `skill-observability-and-instrumentation` | Published | Complete process from on-call questions to checking the telemetry |
+| `skill-prototype` | Published | Clear choice between logic and visual questions, with limits on what reaches production |
+| `skill-receiving-code-review` | Published | Practical checks before acting on feedback |
+| `skill-source-driven-development` | Published | Ranks sources, treats fetched pages as data, and labels gaps |
+| `skill-postgres-best-practices` | Draft | Several rules are wrong or unsafe to copy, as described below |
+
+### Why Postgres stays a draft
+
+Overlap is not the reason: `dev-sql-optimizer` is itself a held draft. These findings come from comparing the rules with official documentation, not from running the SQL.
+
+- **`security-rls-performance`:** Revokes `EXECUTE` on a helper from `authenticated`, then calls that helper in a policy. PostgreSQL runs policies [with the querying user's privileges](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), so those users would get a permission error. [Supabase's own guide](https://supabase.com/docs/guides/database/postgres/row-level-security) grants `EXECUTE` in this case.
+- **`security-rls-basics` with `conn-pooling`:** One rule stores the current user with a session-level `SET`; the other recommends transaction pooling. PgBouncer [does not support `SET` in that mode](https://www.pgbouncer.org/features.html), so one request could run with another user's identity.
+- **`conn-prepared-statements`:** Offers SQL `PREPARE` and `DEALLOCATE` as a fix for transaction pooling, which the same PgBouncer page lists as unsupported.
+- **`lock-deadlock-prevention`:** Says one `UPDATE` takes all its row locks atomically. Row locks are taken as rows are processed, so two such updates can still deadlock. The rule's first fix, locking rows in a fixed order, is sound.
+- **Smaller errors:** Plain `VACUUM` [does not block normal reads and writes](https://www.postgresql.org/docs/current/routine-vacuuming.html), `work_mem` [applies per operation, not per connection](https://www.postgresql.org/docs/current/runtime-config-resource.html), and `LIKE '%term%'` [can use a trigram index](https://www.postgresql.org/docs/current/pgtrgm.html).
+
+To clear it, wait for upstream fixes to the first four rules, or decide to list it with a visible warning. The entry cannot show one today.
+
+### Changes to entries
+
+- `skill-source-driven-development`: replaced "exact version" in the title. Manifests often give a version range, so check the lockfile too.
+- `skill-postgres-best-practices`: removed "holds up under load", which the skill cannot promise.
+- `skill-agents-md`: category is now `Documentation`, matching the integration branch.
+
+The caveats above still apply to the published entries. For `skill-agents-md`, the sample's commit attribution rule is worded as mandatory, so remove it unless the project requires it.
+
+### prompts.chat comparison
+
+Searched the public API for all six topics and read the main wording of four listings. None replaces a published entry.
+
+- [CLAUDE.md Master](https://prompts.chat/prompts/cmkxxighu0001la04sk9u5jl1_claude-md-master): thorough, but produces longer files and more of them.
+- [Structured Logging Schema and Correlation Spec Builder](https://prompts.chat/prompts/cmy5da2720001pc27logs002): a good logging plan, but it does not cover metrics, alerts, or testing the output.
+- [SQL Index Recommendation Reviewer](https://prompts.chat/prompts/cmv6dyatr000bl80667elnhdv_sql-index-recommendation-reviewer) and [PostgreSQL EXPLAIN ANALYZE Bottleneck and Index Advisor](https://prompts.chat/prompts/cmxzt4cw5000djp07qazueaur): narrower than the Supabase skill, but more careful about testing indexes before adopting them. Either is worth reviewing if Postgres coverage is needed sooner. Their scripts were not reviewed.

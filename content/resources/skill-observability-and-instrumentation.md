@@ -9,6 +9,6 @@ source: https://github.com/addyosmani/agent-skills/tree/main/skills/observabilit
 author: Addy Osmani
 license: MIT
 variables: []
-status: draft
+status: published
 access: link
 ---

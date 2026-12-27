@@ -9,6 +9,6 @@ source: https://github.com/obra/superpowers/tree/main/skills/receiving-code-revi
 author: Jesse Vincent
 license: MIT
 variables: []
-status: draft
+status: published
 access: link
 ---

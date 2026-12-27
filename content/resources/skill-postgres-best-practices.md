@@ -1,6 +1,6 @@
 ---
-title: Write Postgres that holds up under load
-description: Check queries, indexes, connections, and schema choices against prioritized rules with before and after SQL.
+title: Check Postgres queries and schema choices
+description: Compare queries, indexes, connections, and table design with prioritized rules and before and after SQL.
 type: skill
 category: Optimize
 tags: [database, sql, performance]

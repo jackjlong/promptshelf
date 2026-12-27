@@ -1,6 +1,6 @@
 ---
-title: Build from the docs for your exact version
-description: Look up official documentation for the versions you use, cite it in the work, and flag anything left unverified.
+title: Build from official docs, not memory
+description: Look up the documentation for your framework version, cite it in the work, and flag anything left unverified.
 type: skill
 category: Build
 tags: [documentation-lookup, frameworks]
@@ -9,6 +9,6 @@ source: https://github.com/addyosmani/agent-skills/tree/main/skills/source-drive
 author: Addy Osmani
 license: MIT
 variables: []
-status: draft
+status: published
 access: link
 ---
