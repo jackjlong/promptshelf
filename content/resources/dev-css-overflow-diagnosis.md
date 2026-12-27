@@ -8,7 +8,7 @@ tools: []
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["page or component code", "failing viewport width", "intended layout", "browsers to support"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -21,8 +21,8 @@ Browsers to support: {{browsers to support}}
 
 **Find the element**
 1. Confirm the problem by comparing `scrollWidth` and `clientWidth` on the scrolling element. Record both numbers.
-2. List elements whose boxes extend past its visible edges. Skip anything inside a container that is meant to scroll, such as a wide table.
-3. Work inward from the widest suspect. Temporarily remove one candidate at a time until the overflow disappears. The element that sticks out is often not the one whose rule is wrong, so check its ancestors too.
+2. List elements whose boxes extend past its visible edges. Also list elements whose own `scrollWidth` is larger than their `clientWidth`, because long text and pseudo-elements can stick out of a box that fits. Skip anything inside a container that is meant to scroll, such as a wide table.
+3. Work inward from the widest suspect. In browser developer tools, hide one candidate at a time, restoring it before the next, until the overflow disappears. The element that sticks out is often not the one whose rule is wrong, so check its ancestors too.
 
 If you cannot open the page, write me a short, read-only console snippet that does steps 1 and 2, and tell me what to send back. Until I do, call every cause a hypothesis.
 

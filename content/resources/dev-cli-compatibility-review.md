@@ -8,7 +8,7 @@ tools: []
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["current command behavior", "proposed command change", "known script usage", "compatibility policy"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -34,11 +34,11 @@ Return:
 
 | Existing invocation | Old result | New result | Who is affected | Verdict | Evidence |
 
-Use real invocations from the material above first. Label any you made up "constructed". A command that still exits 0 but does something different is breaking, and more dangerous than one that fails, so put those first.
+Use real invocations from the material above first. Label any you made up "constructed". Treat a command that still exits 0 but gives scripts a different result than they rely on as breaking. Put those first, because nobody sees an error. If a bug fix causes the difference, say so, but still list it.
 
 3. **Safer path:** For each break, prefer adding something new over changing what exists. If a break is unavoidable, give the replacement command, the exact warning text, and when the old form stops working under the policy above. Send warnings to stderr, and check whether any known script treats stderr output as a failure.
 
-4. **Compatibility tests:** Write tests that run each old invocation and check stdout, stderr, exit code, and side effects separately. Run them against both versions if you can, using temporary files and no live accounts. If you cannot, mark results "from reading code" and give me the commands.
+4. **Compatibility tests:** Write tests that run each old invocation and check stdout, stderr, exit code, and side effects separately. Run them against both versions if you can, using temporary files and no live accounts or production data. If you cannot, mark results "from reading code" and give me the commands.
 
 5. **Release note:** Say what changed, who needs to act, and the before and after commands. Recommend a version number only if the policy supports it.
 
