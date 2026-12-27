@@ -1,6 +1,6 @@
 # Skill research
 
-Reviewed 2026-12-27. This batch adds 24 link-only drafts, stored as `content/resources/skill-*.md`. Titles and descriptions are original; no upstream text or code is copied.
+Reviewed 2026-12-27. This batch adds 24 link-only entries, stored as `content/resources/skill-*.md`. An independent review approved 18 for staging and left 6 as drafts; see [Editorial review](#editorial-review). Titles and descriptions are original; no upstream text or code is copied.
 
 ## Method
 
@@ -68,3 +68,47 @@ Checked the [prompts.chat skill listings](https://prompts.chat/skills) by newest
 - Many other listings are narrow file checkers or promote one product. Votes were too low to indicate quality.
 
 Also considered: Vercel's `writing-guidelines` (fetches its rules from the network on every review), Superpowers' `brainstorming` (overlaps with planning), Trail of Bits' `modern-python` (narrow toolchain preferences), and OpenAI's `agents-sdk` (tied to one SDK).
+
+## Editorial review
+
+Independent review on 2026-12-27 of the entries at `d39ea4d`. The reviewer read every linked `SKILL.md` in full at the commits listed above, all of the `differential-review` references, and selected scripts and license files. Other bundled files were not fully read. No skill, script, or installer was run, so approval means the entry is accurate and suitable to list, not that the skill was tested. All 24 source links loaded.
+
+`published` here approves an entry for staging on the integration branch. It is not a release decision.
+
+### Kept as drafts
+
+| Entry | Reason | What would clear it |
+| --- | --- | --- |
+| `gh-fix-ci`, `security-threat-model`, `cli-creator` | The wording is sound, but the source repository is deprecated | A maintained source, or a decision to list deprecated ones with a visible note |
+| `validate-data`, `jupyter-notebooks` | The plugin manifest says `Proprietary`, and the steps use companion skills and unfilled connector placeholders such as `~~structured_data` | Clear reuse terms and a version that works alone |
+| `agent-browser` | The linked file is a stub marked `hidden: true`. It needs a global install, then loads instructions from the installed CLI, so readers cannot review them at the link. It also tells agents to prefer it over built-in browser tools | A link to the full guide and a check of its login, session, and recording defaults |
+
+### Changes to entries
+
+- `test-driven-development`: the description now says that the rules delete code written before its test.
+- `xlsx`: removed "recalculates correctly". The skill itself says a clean recalculation does not prove the formulas are right.
+- `frontend-design`: "avoids" the generated look is now "steers away from" it.
+- `cli-creator`: "safe credentials" is now "careful credential handling".
+- `pptx`: added Node.js and Python to `tools`, since the skill relies on both.
+
+### Caveats on published entries
+
+- **Rights:** Every entry is link-only and copies no upstream text. `doc-coauthoring` has no stated license, so it stays `See source`; Anthropic does include it in its installable example plugin. `build-chatgpt-app` has an Apache-2.0 file in its own folder, but its plugin manifest says `Proprietary`. The entry follows the more specific file. Do not host either one's text without confirming the terms. The two Trail of Bits skills are CC BY-SA 4.0, so adaptations need attribution and the same license.
+- **`test-driven-development`:** It can discard work. Commit or stash existing code before using it.
+- **`differential-review`:** This is defensive review of a code change. It does ask for attack scenarios and proof-of-concept snippets for the code under review, so use it on code you are authorized to assess. Its optional baseline step checks out another commit, and reports may be saved to the Desktop. Examples lean toward Solidity.
+- **`webapp-testing`:** Its helper runs server commands through a shell, and the skill discourages reading the script first. Read it before use.
+- **`xlsx`, `pptx`:** Both say their packages are preinstalled, which is true of Anthropic's environment but not of most computers. Both also need LibreOffice.
+- **`pdf`:** Includes removing a password the user already knows. It contains no password cracking.
+- **`skill-creator`:** Comparison runs start several agents and can use many tokens.
+- **`build-chatgpt-app`:** Local testing exposes a development server through a public tunnel.
+- **`find-skills`:** Popularity thresholds are not a security check. Read a skill before installing it.
+- **`writing-plans`, `systematic-debugging`:** Both refer to other Superpowers skills. The core steps still work without them.
+- **Moving sources:** Links follow `main`, so recheck wording and licenses before release.
+
+### prompts.chat comparison
+
+Read the main wording of four listings through the site's public API, and scanned results for code review, debugging, and threat modeling (the last returned none).
+
+- [`mcp-builder`](https://prompts.chat/prompts/cmkfjc5790002jr04u2gz336n) is an older copy of Anthropic's skill without the current TypeScript SDK v2 guidance. [`skill-creator`](https://prompts.chat/prompts/cmkfmnaro0003ld04klts1ln9) is also an earlier version. The publisher links are better.
+- [Sniper-Precision Debugging](https://prompts.chat/prompts/cmodnpy2f0001le047uxtf122) covers similar ground to `systematic-debugging` in general terms, without its evidence gathering or stop conditions.
+- [Session handoff](https://prompts.chat/prompts/cmy1suawn0001qe02qkuu756u_session-handoff) remains the best addition for a later batch. It is self-contained, excludes secrets, and requires untested work to be stated. The site dedicates user-submitted prompts to CC0; confirm authorship before hosting the text.

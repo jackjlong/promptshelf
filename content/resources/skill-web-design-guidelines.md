@@ -9,6 +9,6 @@ source: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-
 author: Vercel
 license: MIT
 variables: []
-status: draft
+status: published
 access: link
 ---

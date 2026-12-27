@@ -9,6 +9,6 @@ source: https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring
 author: Anthropic
 license: See source
 variables: []
-status: draft
+status: published
 access: link
 ---

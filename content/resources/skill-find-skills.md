@@ -9,6 +9,6 @@ source: https://github.com/vercel-labs/skills/tree/main/skills/find-skills
 author: Vercel
 license: MIT
 variables: []
-status: draft
+status: published
 access: link
 ---

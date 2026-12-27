@@ -9,6 +9,6 @@ source: https://github.com/trailofbits/skills/tree/main/plugins/differential-rev
 author: Trail of Bits
 license: CC-BY-SA-4.0
 variables: []
-status: draft
+status: published
 access: link
 ---

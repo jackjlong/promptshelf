@@ -4,11 +4,11 @@ description: Produce an editable PowerPoint deck, or update a template, with con
 type: skill
 category: Files
 tags: [presentations, slides]
-tools: [PowerPoint]
+tools: [PowerPoint, Node.js, Python]
 source: https://github.com/anthropics/skills/tree/main/skills/pptx
 author: Anthropic
 license: Apache-2.0
 variables: []
-status: draft
+status: published
 access: link
 ---

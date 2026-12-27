@@ -9,6 +9,6 @@ source: https://github.com/openai/plugins/tree/main/plugins/openai-developers/sk
 author: OpenAI
 license: Apache-2.0
 variables: []
-status: draft
+status: published
 access: link
 ---

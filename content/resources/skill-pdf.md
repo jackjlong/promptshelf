@@ -9,6 +9,6 @@ source: https://github.com/anthropics/skills/tree/main/skills/pdf
 author: Anthropic
 license: Apache-2.0
 variables: []
-status: draft
+status: published
 access: link
 ---
