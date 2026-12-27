@@ -1,4 +1,4 @@
-# Prompt Library
+# PromptShelf
 
 A free, open-source library of prompts, agentic workflows, and AI skills for developers and power users.
 
