@@ -2,7 +2,7 @@
 title: Record a technical decision
 description: Capture the choice, the tradeoffs, and when to revisit it.
 type: prompt
-category: Document
+category: Documentation
 tags: [documentation, architecture]
 tools: []
 author: PromptShelf

@@ -2,7 +2,7 @@
 title: Write tests that catch regressions
 description: Cover behavior people rely on, without testing internals.
 type: prompt
-category: Test
+category: Testing
 tags: [testing, regressions]
 tools: []
 author: PromptShelf
