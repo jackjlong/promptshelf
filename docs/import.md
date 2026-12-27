@@ -66,7 +66,7 @@ To host text under another license, first confirm its terms, then add its SPDX I
 ## How duplicates are matched
 
 - **ID and title:** Case and punctuation are ignored, except `+` and `#` in titles, so C and C++ stay distinct.
-- **Source:** `www.`, trailing slashes, and common tracking parameters are ignored. Two resources from one page need different `#section` links.
+- **Source:** `www.`, trailing slashes, and common tracking parameters are ignored. Two resources from one page need different `#section` links. On GitHub, a skill's directory (`/tree/<ref>/<path>`) and its `SKILL.md` page (`/blob/<ref>/<path>/SKILL.md`) count as one source. Different refs stay distinct.
 - **Body:** Case, spacing, and placeholder names are ignored. Reworded copies are not detected.
 
 ## Run the tests

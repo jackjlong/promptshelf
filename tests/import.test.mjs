@@ -162,6 +162,45 @@ test('similar language names and different page sections stay distinct', async (
   assert.equal(plan.files.length, 3);
 });
 
+test('a GitHub skill directory and its SKILL.md are the same source', async (t) => {
+  const { root } = await project(t);
+  const repo = 'https://github.com/obra/superpowers';
+  const skill = 'skills/systematic-debugging';
+  const directory = `${repo}/tree/main/${skill}`;
+  const file = `${repo}/blob/main/${skill}/SKILL.md`;
+  const plan = (first, second) => planImport([
+    link({ id: 'first', title: 'First', source: first }),
+    link({ id: 'second', title: 'Second', source: second }),
+  ], root);
+
+  for (const [first, second] of [
+    [directory, file],
+    [file, directory],
+    [`${directory}/`, `${file}?utm_source=x`],
+    ['https://github.com/a/b/tree/v1/tools/lint', 'https://www.github.com/a/b/blob/v1/tools/lint/SKILL.md'],
+  ]) {
+    const { problems, files, skipped } = await plan(first, second);
+    assert.deepEqual(problems, []);
+    assert.equal(files.length, 1, `${first} and ${second}`);
+    assert.deepEqual(skipped, ['item 2 (second): same source as first']);
+  }
+
+  for (const [first, second] of [
+    [directory, `${repo}/blob/dev/${skill}/SKILL.md`],
+    [file, `${repo}/blob/dev/${skill}/SKILL.md`],
+    [directory, `${repo}/blob/main/skills/other/SKILL.md`],
+    [directory, `${repo}/blob/main/${skill}/README.md`],
+    [directory, `${repo}/blob/main/${skill}`],
+    [directory, `${file}#overview`],
+    [`${repo}/tree/main`, `${repo}/blob/main/SKILL.md`],
+    [directory.replace('github.com', 'example.com'), file.replace('github.com', 'example.com')],
+  ]) {
+    const { problems, files } = await plan(first, second);
+    assert.deepEqual(problems, []);
+    assert.equal(files.length, 2, `${first} and ${second}`);
+  }
+});
+
 test('writing never overwrites, and a failure removes earlier files', async (t) => {
   const { root, directory } = await project(t);
   const plan = await planImport([item(), link()], root);
