@@ -37,7 +37,7 @@ A batch is a JSON array. Each entry uses the fields below plus `body` and an opt
 | `tags`, `tools` | Yes | List of strings, which may be empty |
 | `author`, `license` | Yes | One line of text |
 | `access` | Yes | `full` or `link` |
-| `source` | For `link` | Public `https://` URL |
+| `source` | For `link`, and for `full` unless `author` is `PromptShelf` | Public `https://` URL |
 | `variables` | No | Defaults to the placeholders in `body` |
 | `status` | No | Only `draft` is accepted |
 | `featured` | No | `review` or `trace` |
@@ -53,13 +53,15 @@ node scripts/validate.mjs
 
 It exits with an error if any file breaks these rules:
 
-- **Full access:** The body has text, and the license is specific. `See source` is not accepted.
-- **Link access:** The body is empty, and `source` is present. The license may be `See source`.
+- **Full access:** The body has text, and the license allows hosting. Only `CC0-1.0` is accepted for now, written exactly that way. `source` is required unless `author` is `PromptShelf`. Drafts follow the same rules.
+- **Link access:** The body is empty, and `source` is present. The license may be `See source` or any other stated license.
 - **Placeholders:** `variables` lists exactly the `{{variable}}` names in the body. Names start with a letter and use letters, numbers, `_`, `-`, or single spaces between words. Any other use of `{{` is an error.
 - **Sources:** Only `https://` URLs on public domain names, without credentials. The scripts don't check that a page exists.
 - **Hidden characters:** Control characters and invisible direction or tag characters are rejected.
 - **Featured slots:** Each of `review` and `trace` is used at most once, counting drafts.
 - **Duplicates:** No two resources share an ID, title, source, or body.
+
+To host text under another license, first confirm its terms, then add its SPDX ID to `HOSTABLE_LICENSES` in `scripts/lib/resources.mjs`. Until then, use link access.
 
 ## How duplicates are matched
 
