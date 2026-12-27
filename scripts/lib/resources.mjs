@@ -169,7 +169,12 @@ function normalizeSource(source) {
   url.searchParams.sort();
   const host = url.host.replace(/^www\./, '');
   const hash = url.hash.replace(/:~:.*$/, '').replace(/^#$/, '');
-  return `${host}${url.pathname.replace(/\/+$/, '')}${url.search}${hash}`;
+  let pathname = url.pathname.replace(/\/+$/, '');
+  if (host === 'github.com' && !url.search && !hash) {
+    // A skill's SKILL.md page and its directory page are the same source.
+    pathname = pathname.replace(/^(\/[^/]+\/[^/]+)\/blob\/([^/]+\/.+)\/SKILL\.md$/, '$1/tree/$2');
+  }
+  return `${host}${pathname}${url.search}${hash}`;
 }
 
 function duplicateKeys({ id, data, body }) {
