@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptShelf</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--accent,#3d56c9);outline-offset:2px}
+.root{max-width:1180px;margin:0 auto}
+
+/* View switch */
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:14px;background:var(--soft);color:var(--mut)}
+.switch i{position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/2);border-radius:11px;background:var(--bg);box-shadow:0 1px 3px #1b1d2924;transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+[data-v=index] .switch i{transform:translateX(100%)}
+.switch button{position:relative;height:36px;padding:0 13px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:500}
+.switch button[aria-pressed=true]{color:var(--ink)}
+.boot,.boot *{transition:none!important}
+
+/* App */
+.app{--bg:#fcfcfe;--ink:#1b1d29;--mut:#5c6173;--line:#e3e5ee;--accent:#3d56c9;--soft:#f0f1f7;--sheet:#fbfbffd9;--mark:#e3e8fc;
+ position:relative;container:app/inline-size;height:760px;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s}
+.app[data-v=index]{--bg:#fff;--ink:#17191c;--mut:#5d6269;--line:#e4e6e9;--accent:#1c63c7;--soft:#f3f4f6;--mark:#dfeafa}
+header{position:relative;z-index:1;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:16px;padding:16px 24px}
+[data-v=index] header{border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.search{position:relative;max-width:360px;width:100%;justify-self:end}
+.search .ic{position:absolute;left:13px;top:12px;color:var(--mut);pointer-events:none}
+.search input{width:100%;height:42px;padding:0 12px 0 40px;border:0;border-radius:14px;background:var(--soft);font-size:16px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--mut);opacity:1}
+.btn{height:42px;padding:0 14px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--soft);transition:background .15s,transform .15s}
+.btn:active,.star:active{transform:scale(.96)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.copy{min-width:98px}
+.only[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.star{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--mut);flex:none;transition:transform .15s}
+[aria-pressed=true]>.st{fill:currentColor}
+.star[aria-pressed=true]{color:var(--accent)}
+.view{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.view.in{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h2{font-weight:600;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+h3{font-weight:600;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
+.d{color:var(--mut);text-wrap:pretty}
+.open{text-align:left;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-wrap:inherit}
+.card{position:relative}
+.card .open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card .open:focus-visible{outline:0}
+.card .open:focus-visible::after{outline:2px solid var(--accent);outline-offset:-3px}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .acts>*{position:relative;z-index:1}
+
+/* Shelf */
+.shelf{padding:26px 24px 32px}
+.shelf h2{font-size:32px;margin-bottom:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.pair .card:only-child{grid-column:1/-1}
+.feat{border-radius:24px;overflow:hidden;display:flex;flex-direction:column;--mut:#4a5068}
+.feat.a{background:#d9e8fc;--soft:#ffffff9c}
+.feat.b{background:#e6defb;--soft:#ffffff9c}
+.feat .art{height:182px;overflow:hidden}
+.feat .art svg{width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat .body{position:relative;flex:1;display:flex;flex-direction:column;padding:20px 20px 16px;background:inherit}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat .acts{margin-top:auto;padding-top:16px}
+.rest{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.rest .card{display:flex;flex-direction:column;padding:20px 0 14px;border-top:1px solid var(--line)}
+.rest h3{font-size:17px;margin-bottom:5px}
+.rest .acts{margin-top:auto;padding-top:12px}
+
+/* Index */
+.index{display:grid;grid-template-columns:minmax(260px,34%) 1fr;height:100%}
+.rows{overflow:auto;padding:10px;border-right:1px solid var(--line)}
+.row{display:flex;align-items:center;border-radius:12px;padding-right:2px}
+.row .open{flex:1;min-width:0;padding:9px 4px 9px 12px;line-height:1.35;border-radius:12px}
+.row b{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{font-size:13px;color:var(--mut)}
+.row:has([aria-current=true]){background:var(--mark)}
+.pane{min-height:0;min-width:0;padding:28px 28px 20px;display:flex;flex-direction:column}
+
+/* Prompt detail, shared by pane and sheet */
+.detail{display:flex;flex-direction:column;min-height:0;flex:1}
+.detail h2{font-size:25px;margin-bottom:8px}
+.txt{flex:1;min-height:0;overflow:auto;margin:18px 0 14px;padding:16px 0;border-block:1px solid var(--line);white-space:pre-wrap;overflow-wrap:break-word;line-height:1.62}
+.txt mark{background:var(--mark);color:inherit;border-radius:5px;padding:1px 5px}
+.nb{white-space:nowrap}
+.txt .ph{position:relative;display:inline-block;max-width:min(260px,calc(100% - 8px));overflow:clip;white-space:pre;line-height:1.2;vertical-align:baseline}
+.ph span{opacity:0}
+.ph input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:1px 5px;border:0;border-radius:inherit;background:none;line-height:inherit;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.ph input::placeholder{color:inherit;opacity:1}
+.ph input:focus{outline:0}
+.ph:focus-within{outline:2px solid var(--accent);outline-offset:-1px}
+@media(pointer:coarse){.ph{font-size:16px}}
+.detail .acts{justify-content:flex-start}
+.btn[hidden]{display:none}
+
+.empty{padding:90px 24px;text-align:center;display:grid;justify-items:center;gap:8px}
+.empty h2{font-size:22px;overflow-wrap:anywhere}
+.empty .btn{margin-top:12px}
+
+/* Drawer and mobile sheet */
+.scrim{position:absolute;inset:0;z-index:2;background:#10131f38;opacity:0;visibility:hidden;transition:.28s}
+.sheet{position:absolute;z-index:3;inset:12px 12px 12px auto;width:400px;max-width:calc(100% - 24px);display:flex;flex-direction:column;padding:22px;border-radius:24px;background:var(--sheet);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 18px 60px #0b10243d,inset 0 0 0 1px #ffffff40;visibility:hidden;opacity:0;transform:translateX(40px);transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .25s,visibility .38s}
+.sheet:focus{outline:0}
+.on .scrim,.on .sheet{opacity:1;visibility:visible;transform:none}
+.sheet h2{padding-right:48px}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.toast{position:absolute;z-index:4;left:50%;bottom:20px;transform:translate(-50%,12px);padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover){
+ .btn:not(.main):hover{background:color-mix(in srgb,var(--ink) 11%,var(--soft))}
+ .only[aria-pressed=true]:hover{background:var(--ink)}
+ .star:hover{color:var(--ink)}
+ .feat:hover .art svg{transform:translate(-5px,-4px)}
+ .rest .card:hover h3{color:var(--accent)}
+ .row:not(:has([aria-current=true])):hover{background:var(--soft)}
+}
+@container app (max-width:599px){
+ .switch button{width:42px;padding:0}.switch span{display:none}
+ header{grid-template-columns:1fr auto auto;gap:12px 10px;padding:14px 16px 12px}
+ .search{grid-row:2;grid-column:1/-1;max-width:none}
+ .shelf{padding:14px 16px 24px}.shelf h2{font-size:27px;margin-bottom:18px}
+ .pair,.rest{grid-template-columns:1fr}
+ .index{display:block;overflow:auto}.rows{border:0;padding:8px 6px}.pane{display:none}
+ .row b{font-size:15px}.row:has([aria-current=true]){background:none}
+ .sheet{inset:auto 8px 8px;width:auto;max-width:none;max-height:88%;padding:22px 20px 18px;border-radius:28px;transform:translateY(60px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="root">
+ <div class="app boot" data-v="shelf">
+  <header>
+   <h1 class="brand">PromptShelf</h1>
+   <div class="switch" role="group" aria-label="View"><i></i>
+    <button data-v="shelf" aria-label="Shelf" title="Shelf"><svg class="ic" viewBox="0 0 18 18"><rect x="2" y="2" width="6" height="8" rx="2"/><rect x="10" y="2" width="6" height="8" rx="2"/><path d="M2 14h6M10 14h6"/></svg><span>Shelf</span></button>
+    <button data-v="index" aria-label="Index" title="Index"><svg class="ic" viewBox="0 0 18 18"><path d="M2 4h4M2 9h4M2 14h4"/><rect x="9" y="2" width="7" height="14" rx="2"/></svg><span>Index</span></button>
+   </div>
+   <div class="search"><svg class="ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="m12 12 4 4"/></svg><input type="search" placeholder="Search prompts" aria-label="Search prompts" autocomplete="off" spellcheck="false"></div>
+   <button class="btn only" data-only aria-pressed="false"></button>
+  </header>
+  <main class="view"></main>
+  <div class="scrim" data-close></div>
+  <section class="sheet" role="dialog" tabindex="-1"></section>
+  <div class="toast" role="status"></div>
+ </div>
+</div>
+<script>
+const P=[
+{id:'review',t:'Review a pull request',k:'Review',d:'Find the problems worth blocking on, and skip the style notes.',x:`Review the changes in {{branch}} against {{base branch}}.
+
+Read the full files around each change, not only the diff. Look for:
+1. Behavior that breaks for existing callers
+2. Unhandled errors, empty values, and race conditions
+3. Missing permission checks or exposed data
+4. Changed behavior with no test
+
+For each problem, give the file and line, an input that triggers it, and the smallest fix. Separate what must change before merging from what can wait.
+
+Leave out formatting and naming preferences. If you find nothing serious, say so and list what you checked.`},
+{id:'trace',t:'Trace a request end to end',k:'Understand',d:'Follow one action through every layer of an unfamiliar system.',x:`Trace what happens when a user {{action}}, from the first event to the final response.
+
+At each step, name the file and function, what data comes in, what goes out, and what gets stored. Include middleware, background jobs, and calls to other services.
+
+Finish with:
+- A one-paragraph summary for someone new to the code
+- The two places most likely to fail, and why
+- Anything you inferred but could not confirm in the source
+
+Do not change any code.`},
+{id:'debug',t:'Find the root cause of a bug',k:'Debug',d:'Prove the cause with evidence before touching the code.',x:`Find the root cause of this bug before proposing a fix.
+
+Expected: {{expected behavior}}
+Actual: {{actual behavior}}
+Steps or logs: {{evidence}}
+
+Reproduce it first. List up to three possible causes, then run the cheapest check that rules each one in or out. Show me the result of every check.
+
+Once one cause explains all the evidence, make the smallest fix and add a test that fails without it. Search for the same mistake elsewhere and report what you find.
+
+If you cannot reproduce it, stop and tell me what information is missing.`},
+{id:'tests',t:'Write tests that catch regressions',k:'Test',d:'Cover behavior people rely on, without testing internals.',x:`Write tests for {{file or feature}} using the test setup already in this project.
+
+Start by listing the behaviors a user or caller depends on. Cover the main path, the boundaries, and each failure that the code claims to handle.
+
+Test through the public interface. Mock only the network, the clock, and other things we do not control.
+
+Before you finish, break the code on purpose in two places and confirm that a test fails each time. Restore the code, run the full suite, and show me the output.`},
+{id:'refactor',t:'Plan a safe refactor',k:'Refactor',d:'Break a large change into steps that each ship on their own.',x:`Plan a refactor of {{module}} so that {{goal}}.
+
+Do not write code yet. First map who calls this module and which behavior they depend on, including behavior that looks accidental.
+
+Then give me a sequence of small steps. Each one must leave the tests passing and be safe to release by itself. For every step, include the files involved, how to verify it, and how to undo it.
+
+Point out any step that changes behavior. If a smaller change would reach most of the goal, recommend that instead.`},
+{id:'decision',t:'Record a technical decision',k:'Document',d:'Capture the choice, the tradeoffs, and when to revisit it.',x:`Write a one-page decision record for {{decision}}.
+
+Use these notes: {{notes or thread}}
+
+Cover the problem, the options we considered, what we chose, and why. State the costs of our choice as plainly as its benefits. End with the specific conditions that should make us reconsider.
+
+Write for an engineer joining a year from now. Mark any reasoning that is missing from the notes as an open question, and do not fill the gap yourself.`}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('.app'),view=$('.view'),sheet=$('.sheet'),input=$('input'),toast=$('.toast'),get=id=>P.find(p=>p.id===id);
+const S={v:'shelf',q:'',only:false,sel:'review',open:null,fav:new Set()};
+try{const f=JSON.parse(localStorage.getItem('promptshelf-favs'));if(Array.isArray(f))S.fav=new Set(f.filter(get))}catch{}
+const ic={
+ star:'<svg class="ic st" viewBox="0 0 18 18"><path d="m9 2 2.1 4.5 4.9.6-3.6 3.4.9 4.9L9 13l-4.3 2.4.9-4.9L2 7.1l4.9-.6z"/></svg>',
+ copy:'<svg class="ic" viewBox="0 0 18 18"><rect x="6" y="6" width="10" height="10" rx="3"/><path d="M12 3.2A2.5 2.5 0 0 0 10 2H4.500A2.500 2.500 0 0 0 2 4.500V10a2.500 2.500 0 0 0 1.200 2"/></svg>',
+ ok:'<svg class="ic" viewBox="0 0 18 18"><path d="m3.500 9.500 3.500 3.500 7.500-8"/></svg>',
+ x:'<svg class="ic" viewBox="0 0 18 18"><path d="m4.500 4.500 9 9m0-9-9 9"/></svg>'};
+const mono='font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5"',sans='font-family="-apple-system,system-ui,sans-serif" font-size="12.5" font-weight="500"';
+const node=(x,y,w,t,dark)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="13" fill="${dark?'#5b45a8':'#fff'}"/><text x="${x+w/2}" y="${y+24.5}" text-anchor="middle" fill="${dark?'#fff':'#40366b'}" ${sans}>${t}</text>`;
+const art={
+review:`<svg viewBox="0 0 320 182" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><rect x="24" y="26" width="900" height="240" rx="18" fill="#fff"/><g fill="#8fb0dc"><circle cx="43" cy="44" r="3.500"/><circle cx="55" cy="44" r="3.500"/><circle cx="67" cy="44" r="3.500"/></g><path d="M24 61h900" stroke="#e2ecf9"/><path d="M24 91h900v25H24z" fill="#fbe7ee"/><path d="M24 116h900v25H24z" fill="#dcebff"/><g ${mono} fill="#51617c" xml:space="preserve"><text x="40" y="82">12</text><text x="72" y="82">const user = await find(id)</text><text x="40" y="107" fill="#a83e64">13</text><text x="58" y="107" fill="#a83e64">−</text><text x="72" y="107" fill="#a83e64">return user.name</text><text x="40" y="132" fill="#2458a8">13</text><text x="58" y="132" fill="#2458a8">+</text><text x="72" y="132" fill="#2458a8">return user?.name ?? 'Guest'</text></g><rect x="118" y="149" width="184" height="50" rx="15" fill="#2f66bd"/><text x="134" y="172" fill="#fff" ${sans}>Handles deleted users</text></svg>`,
+trace:`<svg viewBox="0 0 320 182" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><g fill="none" stroke="#9c88dc" stroke-width="1.800"><path d="M100 92h34M210 92c24 0 14-44 40-44h30M210 92c24 0 14 48 40 48h30M370 48h50c26 0 16 44 40 44M370 140h50c26 0 16-48 40-48"/></g><g fill="#7a62c9"><circle cx="117" cy="92" r="4"/><circle cx="232" cy="66" r="4"/><circle cx="232" cy="117" r="4"/></g>${node(24,72,76,'Click')}${node(134,72,76,'API',1)}${node(258,28,112,'Database')}${node(258,120,112,'Queue')}${node(450,72,96,'Response')}</svg>`};
+const PH=/{{(.+?)}}/g,D={}; // D: typed values by prompt id, then label. Kept in memory only.
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const val=(p,k)=>D[p.id]?.[k]??'',shown=(p,k)=>val(p,k).trim()?val(p,k):`[${k}]`;
+const edited=p=>Object.values(D[p.id]||{}).some(Boolean);
+const missing=p=>[...p.x.matchAll(PH)].some(m=>!val(p,m[1]).trim());
+const field=(p,k)=>`<mark class="ph"><span aria-hidden="true">${esc(val(p,k)||`[${k}]`)}</span><input type="text" data-p="${p.id}" data-k="${esc(k)}" value="${esc(val(p,k))}" placeholder="[${esc(k)}]" aria-label="${esc(k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></mark>`;
+function sync(p){
+ $$(`.ph input[data-p=${p.id}]`).forEach(i=>{const v=val(p,i.dataset.k);if(i.value!==v)i.value=v;i.previousSibling.textContent=v||i.placeholder});
+ $$(`[data-undo=${p.id}]`).forEach(b=>b.hidden=!edited(p));
+}
+const isWide=()=>app.clientWidth>=600;
+const star=p=>`<button class="star" data-fav="${p.id}" aria-pressed="${S.fav.has(p.id)}" aria-label="Favorite ${p.t}">${ic.star}</button>`;
+const copyB=(p,m='')=>`<button class="btn copy ${m}" data-copy="${p.id}" aria-label="Copy ${p.t}">${ic.copy}<span>Copy</span></button>`;
+const title=p=>`<h3><button class="open" data-open="${p.id}">${p.t}</button></h3>`;
+const acts=p=>`<div class="acts">${copyB(p)}${star(p)}</div>`;
+const detail=p=>`<div class="detail"><h2>${p.t}</h2><p class="d">${p.d}</p><div class="txt" tabindex="0" role="region" aria-label="Prompt text">${p.x.replace(/{{(.+?)}}([.,;:]?)/g,(_,k,e)=>`<span class="nb">${field(p,k)}${e}</span>`)}</div><div class="acts">${copyB(p,'main')}${star(p)}<button class="btn" data-undo="${p.id}" aria-label="Reset fields in ${p.t}"${edited(p)?'':' hidden'}>Reset</button></div></div>`;
+const raw=p=>p.x.replace(PH,'[$1]'),plain=p=>p.x.replace(PH,(_,k)=>shown(p,k));
+const V={
+shelf(l){const f=l.filter(p=>art[p.id]),r=l.filter(p=>!art[p.id]);
+ return `<div class="shelf"><h2>Prompts for everyday code</h2>${f.length?`<div class="pair">${f.map(p=>`<article class="card feat ${p.id=='review'?'a':'b'}"><div class="art">${art[p.id]}</div><div class="body">${title(p)}<p class="d">${p.d}</p>${acts(p)}</div></article>`).join('')}</div>`:''}<div class="rest">${r.map(p=>`<article class="card">${title(p)}<p class="d">${p.d}</p>${acts(p)}</article>`).join('')}</div></div>`},
+index(l){if(!l.some(p=>p.id==S.sel))S.sel=l[0].id;
+ return `<div class="index"><div class="rows">${l.map(p=>`<div class="row"><button class="open" data-open="${p.id}" aria-current="${p.id==S.sel}"><b>${p.t}</b><small>${p.k}</small></button>${star(p)}</div>`).join('')}</div><section class="pane" aria-label="Selected prompt">${detail(get(S.sel))}</section></div>`}};
+function favs(){
+ $$('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',S.fav.has(b.dataset.fav)));
+ const o=$('.only');o.setAttribute('aria-pressed',S.only);o.innerHTML=`${ic.star}<span>${S.fav.size}</span>`;
+ o.setAttribute('aria-label',`Show favorites only, ${S.fav.size} saved`);o.title='Show favorites only';
+}
+function render(){
+ const w=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const l=P.filter(p=>(!S.only||S.fav.has(p.id))&&w.every(s=>(p.t+' '+p.k+' '+p.d+' '+raw(p)).toLowerCase().includes(s)));
+ if(l.length)view.innerHTML=V[S.v](l);
+ else{view.innerHTML=`<div class="empty"><h2></h2><p class="d"></p><button class="btn main" data-reset>Show all prompts</button></div>`;
+  $('h2',view).textContent=S.q.trim()?`No matches for “${S.q.trim()}”`:'No favorites yet';
+  $('p',view).textContent=S.q.trim()?(S.only?'You are searching favorites only.':'Try a shorter word, such as “test”.'):'Select the star on a prompt to keep it here.'}
+ favs();
+}
+function setView(v,first){
+ close(false);S.v=app.dataset.v=v;
+ $$('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+ render();view.scrollTop=0;if(first)return;
+ view.classList.remove('in');void view.offsetWidth;view.classList.add('in');
+}
+function open(id){
+ const p=get(id);S.open=id;sheet.innerHTML=detail(p)+`<button class="x" data-close aria-label="Close preview">${ic.x}</button>`;
+ sheet.setAttribute('aria-label',p.t);app.classList.add('on');view.inert=$('header').inert=true;sheet.focus({preventScroll:true});
+}
+function close(refocus=true){
+ if(!S.open)return;const id=S.open;S.open=null;app.classList.remove('on');view.inert=$('header').inert=false;
+ if(S.only)render();
+ if(refocus)($(`[data-open=${id}]`,view)||input).focus({preventScroll:true});
+}
+function select(id){S.sel=id;$$('.row .open').forEach(b=>b.setAttribute('aria-current',b.dataset.open==id));$('.pane').innerHTML=detail(get(id))}
+let tt;function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400)}
+async function copy(b){
+ const p=get(b.dataset.copy),t=plain(p);let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch{
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:absolute;top:0;left:0;opacity:0;font-size:16px';(S.open?sheet:app).append(a);a.select();
+  try{ok=document.execCommand('copy')}catch{}a.remove();b.focus({preventScroll:true})}
+ if(ok){b.innerHTML=ic.ok+'<span>Copied</span>';say(missing(p)?'Copied. Fill in the [brackets].':'Copied');clearTimeout(b._t);b._t=setTimeout(()=>b.innerHTML=ic.copy+'<span>Copy</span>',1800);return}
+ let x=b.closest('.detail');if(!x){open(p.id);x=$('.detail',sheet)}
+ getSelection().selectAllChildren($('.txt',x));say('Text selected. Copy it from here.');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset;
+ if(d.v){if(d.v!=S.v)setView(d.v);try{localStorage.setItem('promptshelf-view',d.v)}catch{}}
+ else if(d.copy)copy(b);
+  else if(d.undo){const p=get(d.undo);D[p.id]={};sync(p);$('.txt',b.closest('.detail')).focus({preventScroll:true});say('Fields reset')}
+ else if(d.open)S.v=='index'&&isWide()?select(d.open):open(d.open);
+ else if(d.fav){
+  S.fav.has(d.fav)?S.fav.delete(d.fav):S.fav.add(d.fav);
+  try{localStorage.setItem('promptshelf-favs',JSON.stringify([...S.fav]))}catch{}
+  favs();if(S.only&&!S.open){render();($('.star',view)||$('.only')).focus({preventScroll:true})}}
+ else if('only'in d){S.only=!S.only;render();view.scrollTop=0}
+ else if('reset'in d){S.q=input.value='';S.only=false;render();input.focus({preventScroll:true})}
+ else if('close'in d)close();
+});
+input.addEventListener('input',()=>{S.q=input.value;render();view.scrollTop=0});
+document.addEventListener('input',e=>{
+ const i=e.target;if(!i.matches('.ph input'))return;
+ const p=get(i.dataset.p);(D[p.id]??={})[i.dataset.k]=i.value;sync(p);
+});
+document.addEventListener('focusout',e=>{
+ const i=e.target;if(!i.matches?.('.ph input')||!i.value||i.value.trim())return;
+ const p=get(i.dataset.p);D[p.id][i.dataset.k]='';sync(p);
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;const typing=e.target.matches?.('.ph input');
+ if(e.key=='Escape'){if(S.open){e.preventDefault();close()}else if(S.q&&!typing){e.preventDefault();S.q=input.value='';render();input.focus({preventScroll:true})}}
+ else if(e.key=='/'&&!S.open&&!e.metaKey&&!e.ctrlKey&&e.target!=input&&!typing){e.preventDefault();input.focus()}
+ else if(/^Arrow(Up|Down)$/.test(e.key)&&e.target.matches?.('.row .open')){
+  const r=$$('.row .open'),n=r[r.indexOf(e.target)+(e.key=='ArrowDown'?1:-1)];e.preventDefault();if(n){n.focus();if(isWide())select(n.dataset.open)}}
+});
+let saved;try{saved=localStorage.getItem('promptshelf-view')}catch{}
+setView(saved=='index'?saved:'shelf',true);
+void app.offsetWidth;app.classList.remove('boot');
+</script>
+</body>
+</html>
