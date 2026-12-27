@@ -141,8 +141,10 @@ export function checkResource({ id, data, body }) {
     }
   }
 
-  if (body.replace(PLACEHOLDER, '').includes('{{')) {
-    problems.push('body has a malformed placeholder; use {{variable}} without leading or trailing spaces');
+  // The preview reads {{{name}}} as a variable called "{name", so it could not be edited.
+  // An extra closing brace is fine: it may end surrounding code.
+  if (body.includes('{{{') || body.replace(PLACEHOLDER, '').includes('{{')) {
+    problems.push('body has a malformed placeholder; use {{variable}} with exactly two opening braces and no leading or trailing spaces');
   }
   if (Array.isArray(data.variables)) {
     const used = extractVariables(body);

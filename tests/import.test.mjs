@@ -238,6 +238,9 @@ test('awkward values survive a round trip', () => {
 test('resource policies', () => {
   assert.deepEqual(checkResource(resource({ variables: ['base branch'], body: 'Review {{base branch}}' })), []);
   assert.deepEqual(checkResource(resource()), []);
+  for (const body of ['if (x) { y({{code}}) }}}', 'const f = () => { return {{code}}}', '{ {{code}} }']) {
+    assert.deepEqual(checkResource(resource({ body })), [], body);
+  }
   assert.deepEqual(checkResource(resource(link({ variables: [] }))), []);
   const cases = [
     [{ body: '', variables: [] }, /body is required/],
@@ -248,6 +251,10 @@ test('resource policies', () => {
     [{ variables: ['code', 'code'] }, /contains duplicates/],
     [{ body: '{{code}} {{ spaced }}' }, /malformed placeholder/],
     [{ body: '{{code}} {{open}' }, /malformed placeholder/],
+    [{ body: '{{{code}}}' }, /malformed placeholder/],
+    [{ body: '{{{code}}' }, /malformed placeholder/],
+    [{ body: '{{code}} {{{code}}}' }, /malformed placeholder/],
+    [{ variables: ['base branch'], body: 'Review {{{base branch}}}' }, /malformed placeholder/],
     [{ body: '{{code}} \u202Ehidden' }, /hidden control/],
     [{ title: 'Two\nlines' }, /one trimmed line/],
     [{ title: '!!!' }, /letter or number/],
