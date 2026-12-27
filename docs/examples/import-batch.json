@@ -1,0 +1,27 @@
+[
+  {
+    "id": "explain-a-stack-trace",
+    "title": "Explain a stack trace",
+    "description": "Find the likely cause of an error and the next check to run.",
+    "type": "prompt",
+    "category": "Debugging",
+    "tags": ["debugging", "errors"],
+    "tools": ["Any AI assistant"],
+    "author": "PromptShelf",
+    "license": "CC0-1.0",
+    "access": "full",
+    "body": "Explain this {{language}} stack trace:\n\n{{stack_trace}}\n\nName the most likely cause, quote the line that supports it, and suggest one check that would confirm it."
+  },
+  {
+    "title": "Example release workflow",
+    "description": "Placeholder entry that shows the format for a link to someone else's work.",
+    "type": "workflow",
+    "category": "Releases",
+    "tags": ["release"],
+    "tools": [],
+    "source": "https://example.com/release-workflow",
+    "author": "Example Author",
+    "license": "See source",
+    "access": "link"
+  }
+]
