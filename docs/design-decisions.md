@@ -4,7 +4,7 @@ Reference: [`prototype/index.html`](../prototype/index.html), a self-contained p
 
 ## Approved
 
-The alternatives describe the tradeoffs of each choice. They are not a record of designs that were built or tested.
+The alternatives describe the tradeoffs of each choice. Lettered options were compared as prototypes; the others are not a record of designs that were built or tested.
 
 ### Shelf by default, with Index as an option
 
@@ -18,11 +18,23 @@ The alternatives describe the tradeoffs of each choice. They are not a record of
 - **Why:** The pair gives the page a focal point, and the illustrations hint at what each prompt does. Independent controls allow copying or saving without opening anything.
 - **Alternatives:** A uniform grid has no focal point. Illustrating every card adds noise and upkeep. Putting actions only in the preview adds a step.
 
+### Compact Shelf cards in three columns
+
+- **Decision:** Option D, hybrid. On desktop, the illustrated pair stays at the top and the remaining prompts follow as compact outlined cards in three columns. Every card keeps its own Copy and Star controls.
+- **Why:** The pair keeps its focal point, while the compact cards show more prompts at once.
+- **Alternatives:** Option A, two columns, kept the earlier plain list below the pair and shows fewer prompts per row. Option B, three columns, made every card compact and dropped the illustrations. Option C, masonry, added prompt excerpts in cards of uneven height, which are harder to scan in order. None of the three was chosen.
+
+### Full-width Index rows with the side preview
+
+- **Decision:** Option B, side preview. Index is a single full-width list. Each row shows the title, summary, and category, and opens the same light preview as Shelf. Copy and Star work from the row without opening it. The summary is hidden from 600px to 920px.
+- **Why:** The full width leaves room to compare summaries, and both views open prompts the same way.
+- **Alternatives:** Option A, expand rows, opened the prompt inside the list and pushed later rows down. Option C, a reading feed, showed every prompt in full, which makes scanning slow. The earlier list with a permanent detail pane left too little room for summaries. None of the three was chosen.
+
 ### Light floating side preview
 
-- **Decision:** Opening a prompt from Shelf shows it in a light panel floating at the side.
-- **Why:** The full prompt is readable while the shelf stays visible for context.
-- **Alternatives:** A separate page loses the browsing position. A centered modal covers more of the shelf. Expanding cards in place shifts the layout.
+- **Decision:** Opening a prompt from Shelf or Index shows it in a light panel floating at the side.
+- **Why:** The full prompt is readable while the shelf or list stays visible for context.
+- **Alternatives:** A separate page loses the browsing position. A centered modal covers more of the view. Expanding cards in place shifts the layout.
 
 ### Editable inline placeholders
 
@@ -48,12 +60,14 @@ These describe the prototype as built. They are not approved requirements and ma
 ### Layout
 
 - **App frame:** 1180px maximum width, fixed 760px height, 28px radius. The view scrolls inside it.
-- **Shelf:** 26px top, 24px side, and 32px bottom padding. The featured pair has two equal columns, a 16px gap, 24px card radius, and 182px art height. The remaining prompts use two columns with a 40px gap.
+- **Shelf:** 26px top, 24px side, and 32px bottom padding. The featured pair has two equal columns, a 16px gap, 24px card radius, and 182px art height. From 680px, the remaining prompts use three equal columns with a 14px gap. Those cards have a 1px outline, 18px radius, 16px top and side padding, 10px bottom padding, and summaries limited to two lines.
 - **Filtered pair:** If only one featured prompt matches, its card spans both columns.
-- **Index:** The list column is `minmax(260px, 34%)`; the detail pane takes the rest.
+- **Superseded Shelf list:** The remaining prompts used two plain columns with a 40px gap at every desktop width. The approved three-column cards replace it. It remains only as the fallback from 600px to 679px.
+- **Index:** Rows are 50px high inside 16px side padding, separated by 1px lines. The columns are a 16px chevron, the title and summary at a 4:6 ratio, and an 84px category, followed by 38px Copy and Star buttons. Arrow keys move between rows without opening them.
+- **Superseded Index:** The list column was `minmax(260px, 34%)` and a detail pane took the rest. The approved full-width rows replace it.
 - **Superseded header:** Search was right-aligned with a 360px maximum width, after the wordmark and view switch. The approved search-led header replaces it.
 - **Header:** Search is centered in the free space, 600px maximum width including 12px side padding. Header gaps are 12px. The view switch has 13px labels and a 12px radius.
-- **Controls:** Main buttons and stars are 42px high with a 14px radius. View buttons are 36px high.
+- **Controls:** Main buttons and stars are 42px high with a 14px radius, except in Index rows. View buttons are 36px high.
 
 ### Colors
 
@@ -72,7 +86,8 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 ### Type
 
 - System sans-serif stack, 15px with 1.5 line height. Illustrations also use system monospace.
-- Shelf heading 32px, detail heading 25px, featured title 21px, brand and other card titles 17px. Headings use weight 600.
+- Shelf heading 32px, detail heading 25px, featured title 21px, brand 17px, compact card titles 16px. Headings use weight 600.
+- Compact card summaries are 13.5px. Index titles are 14px at weight 550; summaries and categories are 13px.
 - Prompt text is 15px with 1.62 line height. Placeholder inputs are 16px on coarse pointers.
 
 ### Drawer
@@ -88,7 +103,7 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 
 - The compact layout applies when the app container is 599px wide or less. This is a container query, not a viewport query.
 - Shelf becomes one column with a 27px heading. Search moves to its own row, and the view buttons show icons only.
-- Index hides its detail pane, so selecting a row opens the sheet.
+- Index rows show only the title, with Copy and Star. Selecting a row opens the sheet.
 - The side drawer becomes a bottom sheet: 8px side and bottom insets, 88% maximum height, 28px radius, entering from 60px below.
 - The app frame keeps its fixed 760px height at every width.
 
@@ -96,6 +111,6 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 
 - `localStorage` holds the chosen view (`promptshelf-view`) and stars (`promptshelf-favs`). If storage is unavailable, the app still works but does not remember them.
 - Placeholder edits live in memory only. They survive closing the preview, searching, and switching views, but not a reload.
-- Copy from a card or a preview includes edits. Empty fields copy as `[label]`, with a reminder to fill them in.
+- Copy from a card, a row, or a preview includes edits. Empty fields copy as `[label]`, with a reminder to fill them in.
 - Reset appears once a prompt has edits and clears only that prompt's fields, with no confirmation or undo.
 - If clipboard access fails, the app tries the browser's older copy command, then selects the prompt text for manual copying.
