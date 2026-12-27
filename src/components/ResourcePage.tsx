@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
-import { copyText, selectText, useFavorites, useToast } from './hooks';
+import { useRef } from 'react';
+import { copyText, selectText, useEdits, useFavorites, useToast } from './hooks';
 import { CopyButton, Detail, Toast, type Actions } from './parts';
-import { fillText, hasMissing, type Resource, type Values } from './resource';
+import { fillText, hasMissing, type Resource } from './resource';
 
 export default function ResourcePage({ resource }: { resource: Resource }) {
-  const [values, setValues] = useState<Values>({});
+  const { valuesOf, setValues } = useEdits([resource]);
+  const values = valuesOf(resource.id);
   const { favorites, toggle } = useFavorites();
   const { toast, say } = useToast();
   const root = useRef<HTMLDivElement>(null);
@@ -27,7 +28,7 @@ export default function ResourcePage({ resource }: { resource: Resource }) {
 
   return (
     <div ref={root}>
-      <Detail resource={resource} values={values} onValues={setValues} actions={actions} say={say} page>
+      <Detail resource={resource} values={values} onValues={(v) => setValues(resource.id, v)} actions={actions} say={say} page>
         <CopyButton label={`Copy link to ${resource.title}`} text="Copy link" onCopy={copyLink} />
       </Detail>
       <Toast toast={toast} />

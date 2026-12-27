@@ -95,6 +95,7 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 - 400px wide, inset 12px from the top, right, and bottom, with 22px padding and a 24px radius.
 - Background `#fbfbffd9` with a 30px blur and 1.7 saturation, over a `#10131f38` scrim.
 - Slides in from 40px over 0.38s. Reduced-motion settings disable animation.
+- Takes keyboard focus as it opens, before the slide finishes.
 - Closes with the close button, the scrim, or Escape. The header and view are inert while it is open.
 
 ### Breakpoint and narrow fallback
@@ -110,7 +111,9 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 ### Persistence and reset
 
 - `localStorage` holds the chosen view (`promptshelf-view`) and stars (`promptshelf-favs`). If storage is unavailable, the app still works but does not remember them.
-- Placeholder edits live in memory only. They survive closing the preview, searching, and switching views, but not a reload.
+- `sessionStorage` holds placeholder edits, one entry per resource (`promptshelf-edits:<id>`). They survive closing the preview, searching, switching views, and moving between the library and a resource page in the same tab, including Back and Forward. They are never put in a URL or in `localStorage`, and the browser discards them with the tab's session.
+- Reloading clears edits: all of them from the library, or only that resource's from its own page.
+- A page restored by Back or Forward reads the saved edits again, so changes and resets made on another page carry over. If storage is unavailable, edits stay in memory and last until the page is left.
 - Copy from a card, a row, or a preview includes edits. Empty fields copy as `[label]`, with a reminder to fill them in.
-- Reset appears once a prompt has edits and clears only that prompt's fields, with no confirmation or undo.
+- Reset appears once a prompt has edits and clears only that prompt's fields, on every page in the tab, with no confirmation or undo.
 - If clipboard access fails, the app tries the browser's older copy command, then selects the prompt text for manual copying.

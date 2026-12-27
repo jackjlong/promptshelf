@@ -46,6 +46,7 @@ svg{display:block}
 h2,.detail .title{font-weight:600;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
 h3{font-weight:600;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
 .d{color:var(--mut);text-wrap:pretty}
+h3,.d,.detail .title{overflow-wrap:anywhere}
 .open{text-align:left;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-wrap:inherit}
 .card{position:relative}
 .card .open::after{content:"";position:absolute;inset:0;border-radius:inherit}
@@ -129,6 +130,8 @@ h3{font-weight:600;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
 .sheet{position:fixed;z-index:4;inset:12px 12px 12px auto;width:400px;max-width:calc(100% - 24px);display:flex;flex-direction:column;padding:22px;border-radius:24px;background:var(--sheet);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 18px 60px #0b10243d,inset 0 0 0 1px #ffffff40;visibility:hidden;opacity:0;transform:translateX(40px);transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .25s,visibility .38s}
 .sheet:focus{outline:0}
 .on .scrim,.on .sheet{opacity:1;visibility:visible;transform:none}
+/* Visible from the first frame, because a hidden dialog cannot take focus. */
+.on .sheet{transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .25s,visibility 0s}
 .sheet .title{padding-right:48px}
 .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
 .toast{position:fixed;z-index:5;left:50%;bottom:20px;transform:translate(-50%,12px);padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s}
