@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
 import { FeaturedArt } from './FeaturedArt';
-import { copyText, selectText, useFavorites, useToast } from './hooks';
+import { copyText, selectText, useEdits, useFavorites, useToast } from './hooks';
 import { ChevronIcon, CloseIcon, Detail, IndexIcon, PrimaryAction, SearchIcon, ShelfIcon, StarButton, StarIcon, Toast, type Actions } from './parts';
-import { fillText, hasMissing, searchText, type Resource, type Values } from './resource';
+import { fillText, hasMissing, searchText, type Resource } from './resource';
 
 type View = 'shelf' | 'index';
 const VIEW = 'promptshelf-view';
 const quiet = { preventScroll: true };
-const none: Values = {};
 
 // Layout effects cannot run while the page is prerendered.
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -19,7 +18,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const [only, setOnly] = useState(false);
   const [shown, setShown] = useState<Resource | null>(null); // Stays set while the drawer slides out.
   const [open, setOpen] = useState(false);
-  const [values, setValues] = useState<Record<string, Values>>({}); // By resource id, in memory only.
+  const { valuesOf, setValues } = useEdits(resources);
   const { favorites, toggle } = useFavorites();
   const { toast, say } = useToast();
 
@@ -37,7 +36,6 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const saved = favorites.filter((id) => index.has(id));
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const list = resources.filter((r) => (!only || saved.includes(r.id)) && words.every((w) => index.get(r.id)!.includes(w)));
-  const valuesOf = (id: string) => (Object.hasOwn(values, id) ? values[id] : none);
 
   useEffect(() => {
     try {
@@ -177,7 +175,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
         <h1 className="brand">PromptShelf</h1>
         <div className="search">
           <SearchIcon />
-          <input ref={input} type="search" placeholder="Search prompts" aria-label="Search prompts" autoComplete="off" spellCheck={false} value={query} onChange={(e) => search(e.target.value)} />
+          <input ref={input} type="search" placeholder="Search the library" aria-label="Search the library" autoComplete="off" spellCheck={false} value={query} onChange={(e) => search(e.target.value)} />
         </div>
         <div className="switch" role="group" aria-label="View">
           <i />
@@ -200,7 +198,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
           </div>
         ) : view === 'shelf' ? (
           <div className="shelf">
-            <h2>Prompts for everyday code</h2>
+            <h2>Prompts, workflows, and skills</h2>
             {featured.length > 0 && (
               <div className="pair">
                 {featured.map((r) => (
@@ -244,7 +242,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
       <section className="sheet" role="dialog" aria-modal="true" aria-label={shown?.title ?? 'Preview'} tabIndex={-1} ref={sheet}>
         {shown && (
           <>
-            <Detail key={shown.id} resource={shown} values={valuesOf(shown.id)} onValues={(v) => setValues((all) => ({ ...all, [shown.id]: v }))} actions={actions} say={say}>
+            <Detail key={shown.id} resource={shown} values={valuesOf(shown.id)} onValues={(v) => setValues(shown.id, v)} actions={actions} say={say}>
               <a className="btn" href={shown.href} aria-label={`Open the page for ${shown.title}`}>Open page</a>
             </Detail>
             <button type="button" className="x" aria-label="Close preview" onClick={() => setOpen(false)}><CloseIcon /></button>

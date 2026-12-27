@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isEdited, type Resource, type Values } from './resource';
 
 const FAVORITES = 'promptshelf-favs';
+const EDITS = 'promptshelf-edits:'; // Followed by the resource id.
 
 function readFavorites(): string[] | null {
   try {
@@ -53,6 +55,91 @@ export function useFavorites() {
   );
 
   return { favorites, toggle };
+}
+
+type Editable = Pick<Resource, 'id' | 'variables'>;
+
+/** Saved edits for one resource, or null if storage cannot be read. */
+function readEdits({ id, variables }: Editable): Values | null {
+  let saved: string | null;
+  try {
+    saved = sessionStorage.getItem(EDITS + id);
+  } catch {
+    return null;
+  }
+  try {
+    const entries = Object.entries(JSON.parse(saved ?? '{}') ?? {});
+    return Object.fromEntries(entries.filter((e): e is [string, string] => variables.includes(e[0]) && typeof e[1] === 'string'));
+  } catch {
+    return {};
+  }
+}
+
+/** Returns whether storage now matches `values`. */
+function writeEdits(id: string, values: Values): boolean {
+  try {
+    if (isEdited(values)) sessionStorage.setItem(EDITS + id, JSON.stringify(values));
+    else sessionStorage.removeItem(EDITS + id);
+    return true;
+  } catch {
+    try {
+      sessionStorage.removeItem(EDITS + id); // Better no saved edits than outdated ones.
+    } catch {
+      // Storage is unavailable.
+    }
+    return false;
+  }
+}
+
+const isReload = () =>
+  (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'reload';
+
+/**
+ * Placeholder edits by resource id. They follow the visitor between pages in
+ * this tab, including Back and Forward. Reloading clears the edits of the
+ * resources on that page. Without storage, they last until the page is left.
+ */
+export function useEdits(resources: Editable[]) {
+  const [edits, setEdits] = useState<Record<string, Values>>({});
+  const latest = useRef(edits);
+  const editable = useRef(resources);
+  const unsaved = useRef(new Set<string>()); // Edits that storage refused; memory is the only copy.
+
+  const apply = useCallback((next: Record<string, Values>) => {
+    latest.current = next;
+    setEdits(next);
+  }, []);
+
+  useEffect(() => {
+    const load = () => {
+      const next = { ...latest.current };
+      for (const resource of editable.current) {
+        const saved = unsaved.current.has(resource.id) ? null : readEdits(resource);
+        if (saved) next[resource.id] = saved;
+      }
+      apply(next);
+    };
+    // Back and Forward can restore this page as it was, before edits or a reset made elsewhere.
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) load();
+    };
+    if (isReload()) for (const { id } of editable.current) writeEdits(id, {});
+    load();
+    addEventListener('pageshow', onPageShow);
+    return () => removeEventListener('pageshow', onPageShow);
+  }, [apply]);
+
+  const valuesOf = (id: string): Values => (Object.hasOwn(edits, id) ? edits[id] : {});
+  const setValues = useCallback(
+    (id: string, values: Values) => {
+      if (writeEdits(id, values)) unsaved.current.delete(id);
+      else unsaved.current.add(id);
+      apply({ ...latest.current, [id]: values });
+    },
+    [apply],
+  );
+
+  return { valuesOf, setValues };
 }
 
 export function useToast() {

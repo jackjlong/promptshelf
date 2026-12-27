@@ -64,6 +64,6 @@ export const fillText = (resource: Resource, values: Values = {}) =>
     .join('');
 
 export const searchText = (r: Resource) =>
-  [r.title, r.category, r.description, r.type, r.author, ...r.tags, ...r.tools, fillText(r)]
+  [r.title, r.category, r.description, r.type, r.author, r.license, r.source?.replace(/^https?:\/\/(www\.)?/, ''), ...r.tags, ...r.tools, fillText(r)]
     .join(' ')
     .toLowerCase();
