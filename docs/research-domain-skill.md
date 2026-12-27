@@ -68,3 +68,13 @@ Also considered:
 ## Suggested review
 
 Keep this as a draft until someone else has read the linked files. The main question is whether the ADR deletion rule needs a visible warning, which the entry format cannot show today.
+
+## Independent review
+
+Reviewed 2026-12-27. **Decision: publish as a link, with a warning in the description.** This settles the question above.
+
+- Read `SKILL.md`, `ADR-FORMAT.md`, `GLOSSARY-FORMAT.md`, and the MIT `LICENSE` in full at `a4351dd`, still the head of `main`. The description and license match. The skill was not run.
+- **Deletion impact:** `ADR-FORMAT.md` tells the agent to write a replacement ADR that lists the old approach, then delete the old file. It also says to delete any ADR that fails the three tests, with no replacement and no instruction to ask first. "Git keeps it" holds only for committed files. Deletion can also break links to old ADRs and conflicts with teams that keep superseded records.
+- **Why it is acceptable:** the rule is stated openly, is limited to ADRs, and is recoverable for committed files. The description now warns about both kinds of deletion.
+- **Before use:** commit existing ADRs, review the diff, and tell the agent to keep old records if your team needs them.
+- The link follows `main`, so recheck the warning if the upstream format changes.
