@@ -4,12 +4,12 @@ description: "Model realistic traffic with numeric pass criteria, abort conditio
 type: "prompt"
 category: "Testing"
 tags: ["load-testing", "k6", "capacity", "yaml"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmvdhj2np0001l607nqhvvnva_load-test-plan-builder-yaml"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: []
-status: "draft"
+status: "published"
 access: "full"
 ---
 

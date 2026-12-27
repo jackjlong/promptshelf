@@ -4,12 +4,12 @@ description: "Rank fixes for images, fonts, scripts, and caching by their effect
 type: "prompt"
 category: "Performance"
 tags: ["core-web-vitals", "lighthouse"]
-tools: ["Coding agent"]
+tools: []
 source: "https://prompts.chat/prompts/cmmoq2i9d000sle049zrs991x_lighthouse-performance-optimization"
 author: "gokbeyinac (prompts.chat)"
 license: "CC0-1.0"
-variables: ["site URL", "known issues", "target scores", "hosting"]
-status: "draft"
+variables: ["site URL", "known issues", "target scores", "hosting", "performance measurements"]
+status: "published"
 access: "full"
 ---
 
@@ -22,6 +22,10 @@ developer can implement immediately.
 - **Current known issues:** {{known issues}}
 - **Target scores:** {{target scores}}
 - **Hosting:** {{hosting}}
+- **Lighthouse report or other measurements:** {{performance measurements}}
+
+Use only measurements I provide or that you collect with tools you can run. Write
+"not measured" for anything else, and label expected improvements as estimates.
 
 ## Analysis Areas
 
@@ -34,7 +38,7 @@ For each metric, explain:
 
 Metrics:
 - LCP (Largest Contentful Paint) — "how fast does the main content appear?"
-- FID/INP (Interaction to Next Paint) — "how fast does it respond to clicks?"
+- INP (Interaction to Next Paint) — "how fast does it respond to clicks?"
 - CLS (Cumulative Layout Shift) — "does stuff jump around while loading?"
 
 ### 2. Image Optimization

@@ -4,19 +4,19 @@ description: "Replace a key or secret without breaking the services that still d
 type: "prompt"
 category: "API"
 tags: ["security", "secrets", "runbook", "json"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmwhii3x90001js08chy32kur_api-key-and-credential-rotation-runbook-json"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: ["secret type and provider", "storage location", "consumers", "rotation reason", "dual credential support", "allowed downtime and team size"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
 You are a senior platform security engineer. Using the schema below, produce a complete credential rotation runbook as one valid JSON object for the secret I describe (an API key, database password, OAuth client secret, signing key, webhook secret, cloud access key, SSH key or TLS certificate). Ask me up to 5 short questions first if the inputs are missing, then output ONLY the JSON, with no comments and no trailing commas.
 
 My inputs:
-- Secret type and provider: {{secret type and provider}}
+- Secret type and provider (never paste the secret itself): {{secret type and provider}}
 - Where it is stored (vault, cloud secret manager, CI variables, .env files, Kubernetes secrets): {{storage location}}
 - Every service, job, device or partner that uses it: {{consumers}}
 - Reason for rotation (scheduled, employee offboarding, suspected leak, confirmed leak, compliance): {{rotation reason}}

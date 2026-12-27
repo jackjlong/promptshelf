@@ -4,7 +4,7 @@ description: "Find which Edge Function calls make mobile users wait, without cha
 type: "prompt"
 category: "Performance"
 tags: ["expo", "supabase", "mobile", "cold-start"]
-tools: ["Coding agent"]
+tools: ["Expo", "Supabase"]
 source: "https://prompts.chat/prompts/cmjm27myb0007l204bl1kr9ch_expo-supabase-edge-function-cold-start-mobile-performance-analysis"
 author: "Ted2xmen (prompts.chat)"
 license: "CC0-1.0"

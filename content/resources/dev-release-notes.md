@@ -4,12 +4,12 @@ description: "Produce separate notes for users and engineers, with breaking chan
 type: "prompt"
 category: "Documentation"
 tags: ["release-notes", "changelog"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmuvoa3ch0001mr064t5rfh6y_changelog-diff-summarizer-for-release-notes"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: ["changelog", "audience", "tone"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 

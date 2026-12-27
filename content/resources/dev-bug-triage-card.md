@@ -4,12 +4,12 @@ description: "Give developers clear reproduction steps, evidence, severity, and 
 type: "prompt"
 category: "Testing"
 tags: ["bug-report", "qa", "triage", "json"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmvewusgs0007jm08tagznkyw_bug-report-normalizer-and-triage-card-json"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
-variables: []
-status: "draft"
+variables: ["bug report"]
+status: "published"
 access: "full"
 ---
 
@@ -81,3 +81,7 @@ access: "full"
     "Keep every string concise; no field longer than 300 characters except evidence excerpts."
   ]
 }
+
+Raw bug report:
+
+{{bug report}}

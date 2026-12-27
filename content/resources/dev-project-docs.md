@@ -1,15 +1,15 @@
 ---
 title: "Generate a core project documentation set"
-description: "Create or refresh the README, architecture, product, and contributing guides within set page limits."
+description: "Create or refresh the README, architecture, product, and contributing guides from what the repository shows."
 type: "prompt"
 category: "Documentation"
 tags: ["readme", "architecture", "onboarding"]
-tools: ["Coding agent"]
+tools: []
 source: "https://prompts.chat/prompts/cmla2u7b10009ju04uozulkog_create-or-update-project-documentation"
 author: "marcosnunesmbs (prompts.chat)"
 license: "CC0-1.0"
 variables: []
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -127,6 +127,8 @@ Guidelines:
 
 ## General Rules
 
+* Base every statement on the repository or information I provide. Mark anything you cannot confirm as `TODO` instead of inventing it.
+* List environment variable names and purposes, never their secret values.
 * Use Markdown formatting.
 * Use clear headings (`#`, `##`, `###`).
 * Keep documentation structured and scannable.

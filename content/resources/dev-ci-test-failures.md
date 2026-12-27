@@ -9,6 +9,6 @@ source: "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/debug-err
 author: "GitHub Docs contributors"
 license: "CC-BY-4.0"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---

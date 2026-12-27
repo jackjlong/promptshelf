@@ -4,12 +4,12 @@ description: "Port code into idiomatic target-language style and surface runtime
 type: "prompt"
 category: "Coding"
 tags: ["porting", "migration", "languages"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmmb3gii40001l5040sfaolym_code-translator-idiomatic-version-aware-production-ready"
 author: "sivasaiyadav8143 (prompts.chat)"
 license: "CC0-1.0"
 variables: ["source language and version", "target language and version", "code"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 

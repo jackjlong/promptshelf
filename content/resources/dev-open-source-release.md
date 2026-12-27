@@ -4,12 +4,12 @@ description: "Check version, artifacts, quality gates, and announcements before 
 type: "prompt"
 category: "Documentation"
 tags: ["open-source", "release", "checklist", "yaml"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmvamry51000al6063dxkq1ey_open-source-release-checklist-builder-yaml"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: []
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -33,7 +33,7 @@ rules:
   - Never invent CVE IDs or security claims; leave placeholders if unknown.
   - Mark breaking changes loudly and include a migration note stub.
   - Include a rollback step (yank, previous tag, previous image digest) when publishing packages or images.
-  - If tests or CI are red, set ship_ready to false and list blockers first.
+  - If tests or CI are red or their status is unknown, set ship_ready to false and list blockers first.
   - Do not include secrets, tokens, or private URLs in the output.
 
 output:

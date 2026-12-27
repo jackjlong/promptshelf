@@ -4,12 +4,12 @@ description: "Retire an endpoint, field, or version with dated phases, usage thr
 type: "prompt"
 category: "API"
 tags: ["deprecation", "versioning", "yaml"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmwg2f6na0001l6080niebook_api-deprecation-and-sunset-plan-builder-yaml"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: ["deprecation details"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -24,7 +24,7 @@ Inputs I will provide (ask for anything critical that is missing before writing 
 Rules:
 - Output only valid YAML (2-space indentation, no tabs, quote strings that contain colons). Do not copy the schema comments into the output.
 - Never invent usage numbers, customer names or contract terms: use "unknown" and add an item to open_questions.
-- Use ISO dates (YYYY-MM-DD). If I give no start date, use T0, T0+30d, etc.
+- Use ISO dates (YYYY-MM-DD) in the plan. In header examples, write Deprecation as a structured date such as @1688169599 (RFC 9745) and Sunset as an HTTP date such as Wed, 11 Nov 2026 11:11:11 GMT (RFC 8594). If I give no start date, use T0, T0+30d, etc.
 - Default minimum notice: 90 days for internal-only callers, 6 months for public APIs, 12 months for partners or mobile apps, unless I give a stricter rule.
 - Prefer standard signals: the Deprecation and Sunset HTTP response headers, a Link header to the migration guide, changelog entries, SDK warnings and the API reference.
 - Include brownouts (short planned periods where the old API returns errors) only after at least two direct notices and only if usage is still above the threshold you define.

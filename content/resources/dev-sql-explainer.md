@@ -4,12 +4,12 @@ description: "Translate a query into the business question it answers, including
 type: "prompt"
 category: "Documentation"
 tags: ["sql", "plain-language"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmuvodkju0001lf040rcmwjfo_sql-query-explainer-for-non-engineers"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
 variables: ["SQL query"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 

@@ -4,12 +4,12 @@ description: "Specify the anatomy, props, states, and accessibility rules that k
 type: "prompt"
 category: "Frontend"
 tags: ["components", "design-system", "accessibility"]
-tools: ["Coding agent"]
+tools: []
 source: "https://prompts.chat/prompts/cmmoinu290001l1044q6jsos9_component-documentation"
 author: "gokbeyinac (prompts.chat)"
 license: "CC0-1.0"
 variables: ["token system", "component", "framework"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -48,6 +48,8 @@ For each prop:
 - For EACH state: specify which tokens change and to what values
 
 ### 5. Token Consumption Map
+Follow this format (Button is only an example):
+
 Component: Button
 ├── background → button-bg-${variant} → color-brand-${shade}
 ├── text-color → button-text-${variant} → color-white
@@ -73,6 +75,10 @@ Component: Button
 ### 8. Code Example
 Provide a copy-paste-ready code example using the actual codebase's
 patterns (import paths, className conventions, etc.)
+
+## Accuracy
+Take every value, prop, and import path from the token system or codebase. If one
+is missing, mark it "not defined" instead of inventing it.
 
 ## Output Format
 

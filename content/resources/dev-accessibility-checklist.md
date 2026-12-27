@@ -4,12 +4,12 @@ description: "Get 12 to 20 accessibility checks chosen for one page or flow, wit
 type: "prompt"
 category: "Frontend"
 tags: ["accessibility", "wcag", "yaml"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmutif0d8000ml604uypd0cuq_accessibility-audit-checklist-writer-for-web-uis"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
-variables: []
-status: "draft"
+variables: ["page or flow"]
+status: "published"
 access: "full"
 ---
 
@@ -71,4 +71,8 @@ retest_plan:
 5. Remediations must be concrete (e.g. "Add `aria-describedby` linking error text to the input") not "improve accessibility".
 6. Do not claim a page "passes WCAG" — this is an audit checklist, not a certification.
 7. If HTML snippets are provided, call out specific selectors or attributes in `why_it_matters_here` / `remediation`.
-8. Stay SFW and practical; cite WCAG success criterion numbers only when relevant.
+8. Cite WCAG success criterion numbers only when relevant.
+
+## Page, flow, or component to audit
+
+{{page or flow}}

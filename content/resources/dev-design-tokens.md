@@ -4,7 +4,7 @@ description: "Consolidate scattered colors, spacing, and type values into three 
 type: "prompt"
 category: "Frontend"
 tags: ["design-tokens", "design-system", "css"]
-tools: ["Coding agent"]
+tools: []
 source: "https://prompts.chat/prompts/cmmoim4jy000gjv046ufae89t_token-architecture"
 author: "gokbeyinac (prompts.chat)"
 license: "CC0-1.0"

@@ -4,12 +4,12 @@ description: "Sort every contract change by risk and leave with a migration chec
 type: "prompt"
 category: "API"
 tags: ["openapi", "breaking-changes", "migration"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmuvorj6m0004li067cffi816_api-contract-diff-reviewer"
 author: "f (prompts.chat)"
 license: "CC0-1.0"
-variables: []
-status: "draft"
+variables: ["API change"]
+status: "published"
 access: "full"
 ---
 
@@ -18,13 +18,13 @@ access: "full"
 When the user pastes an API diff, OpenAPI change, or before/after schema, produce a structured breaking-change review.
 
 ## Workflow
-1. Read `references/breaking-change-rules.md` and apply those rules.
+1. Apply the breaking change heuristics below.
 2. Classify each change: **breaking** / **non-breaking** / **unclear**.
 3. Output:
    - Summary (3–6 bullets)
    - Breaking changes table (path | change | why it breaks | mitigation)
    - Suggested `CHANGELOG` snippet
-   - Consumer migration checklist (copy of `templates/migration-checklist.md` filled in)
+   - Consumer migration checklist (the template below, filled in)
 4. If the diff is incomplete, ask for missing paths before guessing.
 
 ## Rules
@@ -32,13 +32,12 @@ When the user pastes an API diff, OpenAPI change, or before/after schema, produc
 - Prefer precise JSON Pointer / path references.
 - Call out auth, pagination, and error-shape changes explicitly.
 
-## File: `references/breaking-change-rules.md`
+## Breaking change heuristics
 
-# Breaking change heuristics
-
-Treat as **breaking** unless a documented deprecation window exists:
+Treat as **breaking**, and note any documented deprecation window as mitigation:
 - Removing or renaming a field, endpoint, query param, or header
-- Making an optional field required
+- Making an optional request field required
+- Making a required response field optional or nullable
 - Narrowing types (string→enum, number→integer, adding maxLength that rejects prior values)
 - Changing auth scheme or required scopes
 - Changing pagination defaults in a way that truncates prior results
@@ -54,9 +53,7 @@ Usually **non-breaking**:
 - Semantic meaning changes with same shape
 - Performance/rate-limit changes with no schema diff
 
-## File: `templates/migration-checklist.md`
-
-# Consumer migration checklist
+## Consumer migration checklist
 
 - [ ] Identify all callers of changed paths
 - [ ] Update request/response types
@@ -65,3 +62,7 @@ Usually **non-breaking**:
 - [ ] Document rollout order (server first vs client first)
 - [ ] Set monitoring alerts on 4xx spike for changed routes
 - [ ] Communicate deprecation date to external partners
+
+## API change to review
+
+{{API change}}

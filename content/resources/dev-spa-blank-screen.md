@@ -4,12 +4,12 @@ description: "Diagnose routing, base path, and environment problems that break a
 type: "prompt"
 category: "Frontend"
 tags: ["vercel", "spa", "deployment"]
-tools: ["Vercel", "Any AI assistant"]
+tools: ["Vercel"]
 source: "https://prompts.chat/prompts/cml5z0jjn0001jv04gvi10itn_fix-blank-screen-issues-after-deploy-on-vercel-angular-react-vite"
 author: "ovulgo22 (prompts.chat)"
 license: "CC0-1.0"
-variables: []
-status: "draft"
+variables: ["deployment details"]
+status: "published"
 access: "full"
 ---
 
@@ -48,3 +48,7 @@ Output format:
 - Root cause
 - Step-by-step fix
 - Deployment checklist
+
+My deployment details:
+
+{{deployment details}}

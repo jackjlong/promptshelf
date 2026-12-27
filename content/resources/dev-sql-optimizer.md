@@ -4,7 +4,7 @@ description: "Get a parameterized query with an index strategy and a list of the
 type: "prompt"
 category: "Performance"
 tags: ["sql", "database", "indexes"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmmjqpyi10001js043x2cexuc_sql-query-builder-optimizer"
 author: "sivasaiyadav8143 (prompts.chat)"
 license: "CC0-1.0"

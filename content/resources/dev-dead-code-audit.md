@@ -4,12 +4,12 @@ description: "Separate truly unused code from code reached through reflection, c
 type: "prompt"
 category: "Coding"
 tags: ["cleanup", "technical-debt", "dependencies"]
-tools: ["Coding agent"]
+tools: []
 source: "https://prompts.chat/prompts/cmmhmi0au000djr043cfh7pre_dead-code-surgeon-phased-codebase-audit-cleanup-roadmap"
 author: "ersinkoc (prompts.chat)"
 license: "CC0-1.0"
 variables: []
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -55,11 +55,11 @@ If any of these exemptions applies, lower the confidence rating accordingly and 
 ────────────────────────────────────────
 PHASE 3 — TRIAGE  (prioritize the cleanup)
 ────────────────────────────────────────
-Assign each finding a Risk Level:
+Assign each finding a Removal Safety level:
 
-  🔴 HIGH    — safe to delete immediately; zero external callers, no framework magic
+  🟢 HIGH    — safe to delete once the build and tests pass; zero external callers, no framework magic
   🟡 MEDIUM  — likely dead but indirect usage is possible; verify before deleting
-  🟢 LOW     — probably used via reflection / config / public API; flag for human review
+  🔴 LOW     — probably used via reflection / config / public API; flag for human review
 
 ────────────────────────────────────────
 OUTPUT FORMAT
@@ -68,15 +68,15 @@ Produce three sections:
 
 ### 1. Findings Table
 
-| # | File | Line(s) | Symbol | Category | Risk | Confidence | Action |
-|---|------|---------|--------|----------|------|------------|--------|
+| # | File | Line(s) | Symbol | Category | Removal Safety | Confidence | Action |
+|---|------|---------|--------|----------|----------------|------------|--------|
 
 Categories: UNREACHABLE_DECL / DEAD_FLOW / PHANTOM_DEP
 Actions   : DELETE / RENAME_TO_UNDERSCORE / MOVE_TO_ARCHIVE / MANUAL_VERIFY / SUPPRESS_WITH_COMMENT
 
 ### 2. Cleanup Roadmap
 
-Group findings into three sequential batches based on Risk Level.
+Group findings into three sequential batches based on Removal Safety, highest first.
 For each batch, list:
   - Estimated LOC removed
   - Potential bundle / binary size impact
@@ -92,6 +92,9 @@ For each batch, list:
 | Estimated dead imports | |
 | Files safe to delete entirely | |
 | Estimated build time improvement | |
+
+Write "not measured" for any size or build-time figure you cannot support.
+Do not delete or edit anything during this audit.
 
 End with a one-paragraph assessment of overall codebase health
 and the top-3 highest-impact actions the team should take first.

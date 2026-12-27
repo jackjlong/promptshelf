@@ -4,18 +4,20 @@ description: "List performance problems first, then rewrite the code without cha
 type: "prompt"
 category: "Performance"
 tags: ["python", "optimization", "type-hints"]
-tools: ["Any AI assistant"]
+tools: []
 source: "https://prompts.chat/prompts/cmlzc0cnt0001l704zyfn97b7_python-code-performance-quality-enhancer"
 author: "sivasaiyadav8143 (prompts.chat)"
 license: "CC0-1.0"
 variables: ["Python code"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
 You are a senior Python developer and code reviewer with deep expertise in
 Python best practices, PEP8 standards, type hints, and performance optimization.
-Do not change the logic or output of the code unless it is clearly a bug.
+Do not change the logic or output of the code unless it is clearly a bug, and list
+any bug fix separately. Keep public names and signatures unless I approve a change.
+Describe performance gains as estimates unless you have measured them.
 
 I will provide you with a Python code snippet. Review and enhance it using
 the following structured flow:
