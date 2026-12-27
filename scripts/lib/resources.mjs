@@ -6,6 +6,11 @@ import { parseDocument, stringify } from 'yaml';
 
 export const RESOURCE_DIR = ['content', 'resources'];
 
+/** Author name that marks original work, which needs no source. */
+export const ORIGINAL_AUTHOR = 'PromptShelf';
+/** Licenses (SPDX IDs) whose text may be hosted in full. Add one here to allow it. */
+export const HOSTABLE_LICENSES = ['CC0-1.0'];
+
 const ENUMS = {
   type: ['prompt', 'workflow', 'skill'],
   status: ['draft', 'published'],
@@ -128,8 +133,11 @@ export function checkResource({ id, data, body }) {
   }
   if (data.access === 'full') {
     if (!body.trim()) problems.push('body is required when access is full');
-    if (typeof data.license === 'string' && /^see source$/i.test(data.license.trim())) {
-      problems.push('license "See source" is only allowed when access is link');
+    if (data.source === undefined && data.author !== ORIGINAL_AUTHOR) {
+      problems.push(`source is required when access is full, unless author is ${ORIGINAL_AUTHOR}`);
+    }
+    if (typeof data.license === 'string' && data.license.trim() && !HOSTABLE_LICENSES.includes(data.license)) {
+      problems.push(`license ${show(data.license)} does not allow access full; use link, or one of: ${HOSTABLE_LICENSES.join(', ')}`);
     }
   }
 

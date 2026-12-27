@@ -7,7 +7,9 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { planImport, writePlan } from '../scripts/lib/import-batch.mjs';
-import { checkResource, parseResource, serializeResource } from '../scripts/lib/resources.mjs';
+import {
+  checkResource, HOSTABLE_LICENSES, parseResource, serializeResource,
+} from '../scripts/lib/resources.mjs';
 import { validateCollection } from '../scripts/lib/validate-collection.mjs';
 
 const script = (name) => fileURLToPath(new URL(`../scripts/${name}`, import.meta.url));
@@ -200,7 +202,6 @@ test('resource policies', () => {
   assert.deepEqual(checkResource(resource(link({ variables: [] }))), []);
   const cases = [
     [{ body: '', variables: [] }, /body is required/],
-    [{ license: 'See source' }, /only allowed when access is link/],
     [link({ variables: [], body: 'Text' }), /body must be empty/],
     [link({ variables: [], source: undefined }), /source is required/],
     [{ variables: [] }, /\{\{code\}\} is not listed/],
@@ -217,6 +218,40 @@ test('resource policies', () => {
     [{ author: undefined }, /author is required/],
   ];
   for (const [overrides, pattern] of cases) assertProblem(checkResource(resource(overrides)), pattern);
+});
+
+test('full resources need a hostable license, and a source unless original', () => {
+  const external = { author: 'Someone Else', source: 'https://example.com/a' };
+  for (const status of ['draft', 'published']) {
+    for (const license of HOSTABLE_LICENSES) {
+      assert.deepEqual(checkResource(resource({ status, license })), []);
+      assert.deepEqual(checkResource(resource({ ...external, status, license })), []);
+    }
+    for (const license of ['See source', 'Unknown', 'All rights reserved', 'cc0-1.0']) {
+      for (const origin of [{}, external]) {
+        const problems = checkResource(resource({ ...origin, status, license }));
+        assert.equal(problems.length, 1, JSON.stringify(problems));
+        assertProblem(problems, /^license .* does not allow access full/);
+      }
+    }
+    for (const author of ['Someone Else', 'promptshelf']) {
+      assertProblem(checkResource(resource({ status, author })), /source is required when access is full/);
+    }
+  }
+});
+
+test('link-only resources accept any stated license', () => {
+  for (const license of ['See source', 'All rights reserved', 'MIT']) {
+    assert.deepEqual(checkResource(resource(link({ author: 'Someone Else', license, variables: [] }))), []);
+  }
+});
+
+test('an external full resource without rights blocks an import', async (t) => {
+  const { root } = await project(t);
+  const plan = await planImport([item({ author: 'Someone Else', license: 'Unknown' })], root);
+  assert.equal(plan.files.length, 0);
+  assertProblem(plan.problems, /item 1: source is required/);
+  assertProblem(plan.problems, /item 1: license "Unknown"/);
 });
 
 test('unsafe source URLs are rejected', () => {
