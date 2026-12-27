@@ -9,7 +9,7 @@ source: "https://docs.renovatebot.com/upgrade-best-practices/"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["dependency", "target_version", "reason", "project", "release_notes", "constraints"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -26,7 +26,7 @@ Work read-only. Do not install packages, change manifests or lockfiles, or run t
 
 1. Establish the starting point
 - Find the declared version range, the version in the lockfile, and the version used in production. Point out differences.
-- Say whether we use the dependency directly, through another package, or both.
+- Say whether we use the dependency directly, through another package, or both. If another package brings it in, find which version of that package allows the target.
 - List what limits the choice: runtime version, peer dependencies, plugins, and packages that must move together.
 
 2. Choose the target
@@ -47,12 +47,12 @@ Work read-only. Do not install packages, change manifests or lockfiles, or run t
 
 5. Plan the steps
 - Start with work that is safe on the current version: missing tests, and replacements for deprecated features that already work today.
-- Then upgrade in the fewest steps that keep a failure easy to trace. Stop at an intermediate version only when the migration guide requires it or it separates real risks.
+- Then upgrade in small steps that keep a failure easy to trace. Take one major version at a time, unless the migration guide supports a direct jump and you can explain why it is safe here.
 - For each step, list the files to change, the commands to run, the expected result, and how to go back. Say if new data or file formats would make going back unsafe.
 - Include a review of the lockfile for unexpected packages, sources, and install scripts.
 
 6. Deliver
-- Recommendation: upgrade now, prepare first, or wait. Give the main reason and what would change your mind.
+- Recommendation: upgrade now, prepare first, or wait. Give the main reason and what would change your mind. If waiting leaves a known security problem open, say so and list any temporary protection the maintainers or the advisory describe.
 - A table of changes: version, change, effect on us, evidence, and action.
 - The ordered plan, with the first step small enough for one pull request.
 - What to watch after release, and what should trigger a rollback.

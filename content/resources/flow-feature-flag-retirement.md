@@ -9,7 +9,7 @@ source: "https://posthog.com/docs/feature-flags/cleaning-up-stale-flags"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["flag_key", "intended_outcome", "code_locations", "flag_state", "release_process"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -21,12 +21,13 @@ Repositories and folders that may use it: {{code_locations}}
 Flag settings, history, and usage data: {{flag_state}}
 How changes are released and rolled back: {{release_process}}
 
-Work read-only. Do not edit code, change flag settings, or open tickets. Cite a file and line, a setting, or a data source for each finding. Write "unknown" where you have no evidence.
+Work read-only. Do not edit code, change flag settings, or open tickets. Describe targeting rules without copying user names, emails, or IDs. Cite a file and line, a setting, or a data source for each finding. Write "unknown" where you have no evidence.
 
 1. Decide whether it should go
 - Identify the flag's job: release, experiment, operational switch, or permission. Age alone is not a reason to remove a kill switch or a permission.
 - List the value served in each environment, including targeting rules, exceptions, and the default used when the flag service cannot be reached.
 - Compare that with the behavior we expect to keep. If users still get different results, an experiment has no decision, or the evidence conflicts, stop. Tell me what must be decided and who is likely to know.
+- If the flag is still needed, stop with the verdict "keep". Give the reason and a date to review it again.
 
 2. Find everything that depends on it
 - Search for the exact key, then for constants, wrappers, generated types, and keys built from parts.
@@ -41,14 +42,16 @@ Work read-only. Do not edit code, change flag settings, or open tickets. Cite a 
 Checkpoint: Show the flag's job, its value in each environment, the path to keep, and the unknowns. Wait for me to confirm the path before you plan its removal.
 
 4. Plan the removal
-- Step 1: Remove the checks and the losing path. List each file and the exact change. Keep unrelated cleanup out.
-- Step 2: Update the tests. Keep those that cover the remaining behavior, and name any behavior that has no test.
-- Step 3: Release everywhere the flag is read. Say how to confirm that no running version still asks for it, including old app versions and delayed jobs.
-- Step 4: Only then archive the flag in its service. Turning it off earlier could switch users back to the old path.
+- Step 1: Check that tests cover the behavior we keep. List any test to add before the code changes.
+- Step 2: Remove the checks and the losing path, and update the tests in the same change. List each file and the exact change. Keep unrelated cleanup out.
+- Step 3: Release everywhere the flag is read. Leave the flag's settings alone, so that older versions still behave correctly after a rollback. Say how to confirm that no running version still asks for the flag, including old app versions and delayed jobs.
+- Step 4: Only then disable or archive the flag in its service. Doing this earlier could switch users back to the old path. If some old versions cannot be updated, keep the flag serving the chosen value until they are no longer supported. Prefer an option that can be restored over deletion.
 - For each step, give the check that must pass, the signal to watch, and how to undo it. Once the check is gone, the flag can no longer act as a rollback.
 
 5. Deliver
-- Verdict: ready to remove, needs a decision, or keep.
+- Verdict: ready to remove, or needs a decision if the tracing found a new conflict.
 - A table of references: location, current behavior, planned change, and confidence.
 - The ordered removal plan and a short pull request description.
-- Open questions, each with the person or data that could answer it. If the verdict is keep, give a reason and a date to review it again.
+- Open questions, each with the person or data that could answer it.
+
+Stop there. Wait for my approval before you change anything.

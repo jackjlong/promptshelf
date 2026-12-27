@@ -9,7 +9,7 @@ source: "https://sre.google/sre-book/monitoring-distributed-systems/"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["service", "alert_rules", "alert_history", "incident_history", "on_call_setup"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -21,7 +21,7 @@ Alert history, with dates and responses: {{alert_history}}
 Incidents in the same period: {{incident_history}}
 On-call schedule and response expectations: {{on_call_setup}}
 
-Work read-only. Do not change, silence, or acknowledge alerts. Leave out customer data and do not judge individual responders. Mark missing information as unknown.
+Work read-only. Do not change, silence, or acknowledge alerts. Leave out customer data and responders' names, and do not judge individuals. Mark missing information as unknown.
 
 1. Check the evidence
 - State the dates covered, the number of alerts, and any gaps. Say whether the period includes normal peaks, releases, and maintenance.
@@ -38,20 +38,20 @@ Work read-only. Do not change, silence, or acknowledge alerts. Leave out custome
 - Does someone need to act right away, and does the alert say what to do first?
 - Does the response need judgment, or is it the same routine fix each time?
 - Does another alert already report the same problem?
-Cite events for each answer. A rule that has never fired is not automatically useless. It may guard against something rare and serious.
+Cite events for each answer, or the rule itself if it has none. A rule that has never fired is not automatically useless. It may guard against something rare and serious, or it may be broken. Check whether its data still arrives and its condition can still be met.
 
 4. Recommend one action for each rule
 - Keep: it is urgent, useful, and clear.
 - Fix: the condition matters, but the threshold, duration, grouping, or instructions are wrong.
 - Demote: it matters but can wait, so send it to a ticket or dashboard that someone owns.
-- Automate: the response is routine. Name the safeguards and the underlying problem that still needs a fix.
+- Automate: the response is routine. Name the safeguards and the underlying problem that still needs a fix. Keep the page until the automation has proved reliable, and page someone if it fails.
 - Remove: it has no useful action, or a named alert fully covers it.
 - Investigate: the evidence is too thin to decide. Say what to record next time.
 
 5. Test the changes against history
 - For each change, list the past events that would no longer page and the incidents it might miss or report later.
 - If you have the raw measurements, compare the old and new rules over the same period. If not, say that the effect is an estimate. Do not invent a new threshold.
-- Do not recommend demoting or removing the only alert that caught a serious incident unless a tested replacement exists.
+- Do not recommend demoting, automating, or removing the only alert that caught a serious incident unless a tested replacement exists.
 
 6. Deliver
 - A short summary: current load, main causes, and the largest gap in coverage.
