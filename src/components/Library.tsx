@@ -283,8 +283,8 @@ export default function Library({ resources }: { resources: Resource[] }) {
         ) : (
           <div className="groups">
             {groupResources(list).map(({ name, items }) => (
-              <details key={name} data-group={name} open={isOpen(name)} onToggle={(e) => setGroup(name, e.currentTarget.open)}>
-                <summary><ChevronIcon /><h2>{name}</h2><small>{items.length}</small></summary>
+              <details key={name} data-group={name} open={isOpen(name)}>
+                <summary onClick={(e) => { e.preventDefault(); setGroup(name, !isOpen(name)); }}><ChevronIcon /><h2>{name}</h2><small>{items.length}</small></summary>
                 <div className="rows">
                   {items.map((r) => (
                     <div className="item" key={r.id}>
