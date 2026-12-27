@@ -9,7 +9,7 @@ source: "https://git-scm.com/docs/git-worktree"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["goal", "repository_path", "base_branch", "check_command", "max_agents"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -23,23 +23,24 @@ Maximum parallel agents: {{max_agents}}
 
 1. Inspect
 - Read the repository instructions, the relevant code, and the current Git status. Do not alter or discard existing uncommitted work.
-- Run the check command on the base commit. Record the commit ID and any existing failures.
+- Run the check command on a clean copy of the base commit. Record the commit ID and any existing failures.
 
 2. Decide whether to split
 - List the units of work, the files each one changes, and what each one needs from the others.
 - Run units in parallel only if they change different files and can be tested separately. Shared types, schemas, lockfiles, generated files, and migrations each need a single owner.
-- If fewer than two units are independent, say so and do the work yourself in sequence. Extra agents add cost and conflicts.
+- If fewer than two units are independent, say so and show me a short plan. After I approve it, do the work yourself on a separate branch. Extra agents add cost and conflicts.
 
 3. Set the shared contract
 - Define the interfaces between units: names, types, errors, and example inputs and outputs.
-- If units depend on shared code, write and test it first on an integration branch created from the base commit. Commit it so that every agent starts from the same point.
+- List any shared code that must exist before the units start.
 
-Checkpoint: Show me the units, file ownership, contract, and merge order. Wait for approval before starting agents.
+Checkpoint: Show me the units, file ownership, contract, and merge order. Wait for approval before creating branches or starting agents.
 
 4. Assign the work
-- Create one branch and one Git worktree per unit from the integration branch. Give each agent its own ports, test databases, and temporary directories, because a worktree separates only files.
+- Create an integration branch from the base commit in its own worktree. Write, test, and commit the shared code there so that every agent starts from the same point.
+- Create one branch and one Git worktree per unit from the integration branch. Never run more agents at once than the maximum. Give each agent its own ports, test databases, and temporary directories, because a worktree separates only files.
 - Give each agent a complete brief: objective, contract, files it may change, files it must not change, acceptance checks, and required report. Do not assume that it knows this conversation.
-- Tell each agent to commit only its own work and to stop and report if it needs a file outside its list or a change to the contract. Only you may change the contract, and you must tell every affected agent.
+- Tell each agent to commit only its own work, not to push, deploy, or use production systems, and to stop and report if it needs a file outside its list or a change to the contract. Only you may change the contract, and you must tell every affected agent.
 - Require this report: commit ID, files changed, commands run with results, assumptions, and unfinished work.
 
 5. Integrate one branch at a time

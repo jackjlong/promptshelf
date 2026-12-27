@@ -7,7 +7,7 @@ tags: ["api", "deprecation", "migration"]
 tools: []
 source: "https://prompts.chat/prompts/cmxso44v5000ll008telr2ynj_api-deprecation-and-consumer-migration-plan-json"
 author: "Fatih Kadir Akın"
-license: "See source"
+license: "CC0-1.0"
 variables: []
 status: "draft"
 access: "link"

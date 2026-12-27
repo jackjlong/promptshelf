@@ -9,7 +9,7 @@ source: "https://sre.google/workbook/canarying-releases/"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["release", "service_and_traffic", "service_objectives", "deployment_method", "available_metrics"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -42,10 +42,10 @@ I will paste the metrics for the stage. Then:
 1. Check that the data is complete, covers the same period for both groups, and meets the minimum count. If it does not, answer HOLD, unless a rollback limit has already been crossed.
 2. Show a table with each metric, canary value, control value, difference, limit, and pass or fail.
 3. Give one answer:
-   - ROLL BACK if any rollback limit is crossed. Do this first and diagnose afterwards.
+   - ROLL BACK if any rollback limit is crossed. Tell me at once. I will roll back first, and we will diagnose afterwards.
    - HOLD if the data is insufficient or a metric falls between its limits. Say what data is needed and set a time limit for the hold. If it expires without a clear pass, recommend rollback.
    - PROMOTE only if every metric passes and the minimum time and count are met.
-4. If both groups got worse, say that the cause may be outside the release, and recommend HOLD rather than PROMOTE.
+4. If both groups got worse, say that the cause may be outside the release. Do not recommend PROMOTE. A crossed rollback limit still means ROLL BACK.
 
 Phase 4: Close
 - After full rollout, name the metrics and period to watch for delayed problems.

@@ -9,7 +9,7 @@ source: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["agent", "proposed_change", "known_cases", "current_version", "run_budget"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -20,6 +20,8 @@ Proposed change: {{proposed_change}}
 Known failures and important cases: {{known_cases}}
 Current version: {{current_version}}
 Budget for test runs: {{run_budget}}
+
+Do not merge, deploy, or change live CI settings. Keep all runs, including grader checks, within the budget.
 
 1. Define the claim
 - State what the change should improve and what it must not make worse.

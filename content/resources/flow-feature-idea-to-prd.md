@@ -7,8 +7,8 @@ tags: ["prd", "requirements", "scoping"]
 tools: []
 source: "https://github.com/snarktank/ai-dev-tasks/blob/main/create-prd.md"
 author: "Snarktank"
-license: "See source"
+license: "Apache-2.0"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---

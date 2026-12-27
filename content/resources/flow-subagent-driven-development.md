@@ -1,14 +1,14 @@
 ---
 title: "Subagent-Driven Development"
-description: "Executes a plan with a fresh implementer per task, a spec and quality review after each one, and a final review of the whole branch."
+description: "Works through a plan without routine check-ins, using a new agent for each task, a review after each one, and a final branch review."
 type: "workflow"
 category: "Orchestration"
 tags: ["subagents", "code-review", "implementation"]
 tools: ["Superpowers"]
 source: "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"
 author: "Jesse Vincent"
-license: "See source"
+license: "MIT"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---

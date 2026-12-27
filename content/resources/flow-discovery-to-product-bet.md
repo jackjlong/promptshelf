@@ -9,7 +9,7 @@ source: "https://www.producttalk.org/opportunity-solution-trees/"
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["desired_outcome", "customer_evidence", "constraints"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -19,7 +19,7 @@ Desired outcome: {{desired_outcome}}
 Customer evidence: {{customer_evidence}}
 Constraints: {{constraints}}
 
-Work through the steps in order. Stop at each checkpoint and wait for my reply.
+Work through the steps in order. Stop at each checkpoint and wait for my reply. Do not contact customers or start tests yourself. Leave customer names and contact details out of your output.
 
 1. Check the inputs
 - Restate the outcome as one measurable change. If it is really a feature or a list of outcomes, ask me to choose one outcome.

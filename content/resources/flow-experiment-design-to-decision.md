@@ -9,7 +9,7 @@ source: "https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVe
 author: "PromptShelf"
 license: "CC0-1.0"
 variables: ["change", "audience_and_unit", "baseline_data", "limits"]
-status: "draft"
+status: "published"
 access: "full"
 ---
 
@@ -20,20 +20,22 @@ Audience and assignment unit: {{audience_and_unit}}
 Baseline data: {{baseline_data}}
 Limits on time, traffic, or risk: {{limits}}
 
+You advise and I act. Do not start, stop, or change the experiment, and do not release anything.
+
 Part 1: Write the plan before launch
 
 1. State the hypothesis: which users will change which behavior, why, and by how much.
 2. Choose one primary metric. Add guardrail metrics for harm we would not accept, such as errors, latency, or cancellations. Define each metric's formula, time window, and data source.
-3. Ask me for the smallest effect that would justify shipping. Calculate the sample size and duration from the baseline data and show the inputs and method. If data is missing, ask for it. If the test cannot reach a useful size within the limits, say so and suggest another way to learn.
+3. Ask me for the smallest effect that would justify shipping. Calculate the sample size and duration from the baseline data and show the inputs and method. Run the calculation in code if you can. If not, tell me to check it with a calculator. If data is missing, ask for it. If the test cannot reach a useful size within the limits, say so and suggest another way to learn.
 4. Define assignment, exposure, planned traffic split, exclusions, and any audience filter. Check that the change cannot affect who passes the filter. Give both variants the same redirects and logging.
-5. Write the analysis method, stopping rule, planned segments, and the largest acceptable harm for each guardrail.
+5. Write the analysis method, stopping rule, emergency stop limits for serious harm, planned segments, and the largest acceptable harm for each guardrail.
 6. Write decision rules for every result: clear win, clear loss, no clear effect, and a win that harms a guardrail.
 
 Stop here. Show me the plan and ask for approval. Mark the approved version "Locked" with the date. Record any later change, with its reason, as an amendment.
 
 Part 2: Check the data before the results
 
-When I return with data, do these checks before you calculate or discuss the effect:
+When I return with data, do these checks before you calculate or discuss the effect. The one exception is safety: if an emergency stop limit is crossed, tell me first.
 
 1. Compare the actual split with the planned split using a chi-square test on the assignment units. Show the counts and p-value. Use the threshold set in the plan, or 0.001 if none was set.
 2. Check for missing data, duplicate units, units that saw both variants, logging differences, and outages during the test.

@@ -7,8 +7,8 @@ tags: ["database", "migration", "runbook"]
 tools: []
 source: "https://prompts.chat/prompts/cmxu3igjx0005jw081t12z25i_production-database-migration-cutover-runbook-yaml"
 author: "Fatih Kadir Akın"
-license: "See source"
+license: "CC0-1.0"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---

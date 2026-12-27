@@ -4,11 +4,11 @@ description: "Builds a postmortem from supplied evidence using a timeline, a fis
 type: "workflow"
 category: "Engineering"
 tags: ["incident", "postmortem", "sre"]
-tools: ["GitHub Copilot"]
+tools: []
 source: "https://github.com/github/awesome-copilot/blob/main/skills/incident-postmortem/SKILL.md"
 author: "Awesome Copilot contributors"
-license: "See source"
+license: "MIT"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---

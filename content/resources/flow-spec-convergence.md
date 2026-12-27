@@ -7,8 +7,8 @@ tags: ["spec-driven", "gap-analysis", "tasks"]
 tools: ["Spec Kit"]
 source: "https://github.com/github/spec-kit/blob/main/templates/commands/converge.md"
 author: "GitHub"
-license: "See source"
+license: "MIT"
 variables: []
-status: "draft"
+status: "published"
 access: "link"
 ---
