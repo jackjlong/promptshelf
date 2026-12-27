@@ -2,18 +2,31 @@
 
 A free, open-source library of prompts, agentic workflows, and AI skills for developers and power users.
 
-## Launch plan
+## Status
 
-- Browse 100 curated resources with search, filters, and featured collections.
-- Copy reusable content or follow a link to the original source.
-- Save favorites in your browser without creating an account.
-- Create and organize prompts manually.
+PromptShelf is in development and has no live site yet.
 
-## Curation
+**Works now, when run locally:**
 
-Automate discovery, classification, and duplicate detection. Review usefulness, sources, and reuse permissions before publishing. Link to the source when redistribution rights are unclear.
+- Browse published resources as a visual shelf or a compact index, and search them.
+- Fill in placeholders and copy the result, or follow a link to the original source.
+- Save favorites in your browser without an account.
+- Import resources from JSON as drafts, validate them, and publish them by editing a file.
+
+**Planned for launch:**
+
+- 100 curated resources across prompts, workflows, and skills.
+- Filters and more featured collections.
+- Creating and organizing your own prompts by hand.
+- Automated help with discovery and classification. Current checks validate the resource format and flag duplicates, but can miss reworded copies.
 
 AI-assisted creation and social media imports are outside the first release.
+
+## Contribute
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers adding a resource, quality criteria, attribution, and licensing. A person reviews usefulness, sources, and reuse permissions before anything is published.
+
+**Drafts are public.** They stay off the site, but anyone can read them in this repository.
 
 ## Development
 
@@ -31,12 +44,22 @@ npm run dev
 | `npm run check` | Type-check Astro and TypeScript files; fails on errors |
 | `npm run lint` | Run the same `astro check` diagnostics, but also fail on warnings |
 | `npm test` | Run `tests/*.test.mjs` with Node's built-in test runner |
-| `npm run build` | Build the static site into `dist/` |
+| `npm run import -- <batch.json>` | Preview a JSON import; add `--write` to create draft files |
+| `npm run validate` | Check every resource in `content/resources/` |
+| `npm run build` | Validate content, build the static site into `dist/`, and check that only published resources have pages |
+| `npm run smoke` | Test importing and validating 100 synthetic resources in a temporary project |
+| `npm run canary` | Build a temporary copy with a synthetic draft and check that none of it reaches the output |
 | `npm run preview` | Serve the built site locally |
 
-There is no separate style linter. Dependency versions are exact, and `package-lock.json` is committed. GitHub Actions runs check, lint, test, and build on every push and pull request.
+There is no separate style linter. Dependency versions are exact, and `package-lock.json` is committed. GitHub Actions runs check, lint, test, build, smoke, and canary on every push and pull request.
 
 Tailwind loads through `src/styles/global.css`, which a page or layout must import.
+
+More detail:
+
+- [Content format](docs/content.md)
+- [Import and validation](docs/import.md)
+- [Design decisions](docs/design-decisions.md)
 
 ## Deployment
 
