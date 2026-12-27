@@ -30,9 +30,20 @@ The alternatives describe the tradeoffs of each choice. They are not a record of
 - **Why:** Each value is written in context, and the result is visible before copying.
 - **Alternatives:** A separate form splits fields from the text. Editing after pasting makes placeholders easy to miss. Making the whole prompt editable risks accidental changes.
 
+### Search-led desktop header
+
+- **Decision:** Option A. One row holds the wordmark, an expanded search field, a compact Shelf/Index switch, and favorites. Tab order follows the same sequence.
+- **Why:** Search gets the most space, and every control stays in one row.
+- **Alternatives:** Option B, library tabs, puts Shelf and Index in a second row beside a smaller search field. Option C, a side rail, moves the view and favorites controls to an icon rail on the left. Neither was chosen for desktop, and neither is in the app.
+
+### Mobile out of scope
+
+- **Decision:** Mobile is not being designed or developed now. The existing narrow layout stays only as a fallback.
+- **Future preference:** If mobile work starts, option C's bottom navigation is the preferred starting point. It is not approved or scheduled.
+
 ## Provisional
 
-These describe the prototype as built. They are not approved requirements and may change.
+These describe the prototype as built. They are not approved requirements and may change. Items marked **Superseded** are kept only as history.
 
 ### Layout
 
@@ -40,6 +51,8 @@ These describe the prototype as built. They are not approved requirements and ma
 - **Shelf:** 26px top, 24px side, and 32px bottom padding. The featured pair has two equal columns, a 16px gap, 24px card radius, and 182px art height. The remaining prompts use two columns with a 40px gap.
 - **Filtered pair:** If only one featured prompt matches, its card spans both columns.
 - **Index:** The list column is `minmax(260px, 34%)`; the detail pane takes the rest.
+- **Superseded header:** Search was right-aligned with a 360px maximum width, after the wordmark and view switch. The approved search-led header replaces it.
+- **Header:** Search is centered in the free space, 600px maximum width including 12px side padding. Header gaps are 12px. The view switch has 13px labels and a 12px radius.
 - **Controls:** Main buttons and stars are 42px high with a 14px radius. View buttons are 36px high.
 
 ### Colors
@@ -69,7 +82,9 @@ The featured cards are blue `#d9e8fc` and lavender `#e6defb`, with muted text `#
 - Slides in from 40px over 0.38s. Reduced-motion settings disable animation.
 - Closes with the close button, the scrim, or Escape. The header and view are inert while it is open.
 
-### Breakpoint and mobile fallback
+### Breakpoint and narrow fallback
+
+**Superseded as a mobile direction:** this section records the current fallback, not a mobile design to build on. See [Mobile out of scope](#mobile-out-of-scope).
 
 - The compact layout applies when the app container is 599px wide or less. This is a container query, not a viewport query.
 - Shelf becomes one column with a 27px heading. Search moves to its own row, and the view buttons show icons only.
