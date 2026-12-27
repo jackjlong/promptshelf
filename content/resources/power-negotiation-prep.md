@@ -9,7 +9,7 @@ source: "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-cur
 author: PromptShelf
 license: CC0-1.0
 variables: ["situation", "my_goals", "other_side", "my_alternative"]
-status: draft
+status: published
 access: full
 ---
 

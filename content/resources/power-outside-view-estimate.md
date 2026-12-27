@@ -9,7 +9,7 @@ source: "https://en.wikipedia.org/wiki/Reference_class_forecasting"
 author: PromptShelf
 license: CC0-1.0
 variables: ["what_to_estimate", "project", "current_estimate", "past_examples"]
-status: draft
+status: published
 access: full
 ---
 

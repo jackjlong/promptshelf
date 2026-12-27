@@ -9,7 +9,7 @@ source: "https://arxiv.org/abs/2303.17651"
 author: PromptShelf
 license: CC0-1.0
 variables: ["draft", "purpose_and_audience", "quality_criteria", "protected_elements"]
-status: draft
+status: published
 access: full
 ---
 

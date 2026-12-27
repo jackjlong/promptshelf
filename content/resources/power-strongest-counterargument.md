@@ -5,11 +5,10 @@ type: prompt
 category: Research
 tags: ["critical-thinking", "feedback", "argument"]
 tools: []
-source: "https://arxiv.org/abs/2310.13548"
 author: PromptShelf
 license: CC0-1.0
 variables: ["position", "reasons", "planned_action"]
-status: draft
+status: published
 access: full
 ---
 

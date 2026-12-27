@@ -9,7 +9,7 @@ source: "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current
 author: PromptShelf
 license: CC0-1.0
 variables: ["topic", "purpose", "current_knowledge", "time_available"]
-status: draft
+status: published
 access: full
 ---
 

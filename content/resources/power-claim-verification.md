@@ -9,7 +9,7 @@ source: "https://arxiv.org/abs/2309.11495"
 author: PromptShelf
 license: CC0-1.0
 variables: ["draft"]
-status: draft
+status: published
 access: full
 ---
 
@@ -31,6 +31,6 @@ Show the result in a table: the claim, the verdict, what you found, and a link t
 - Sources disagree
 - Not checked
 
-Below the table, give me corrected wording for every claim that is not supported, changing as little as possible. If a claim cannot be rescued, recommend cutting it.
+Below the table, give me corrected wording for every claim you found to be wrong, overstated, or disputed, changing as little as possible. If a claim cannot be rescued, recommend cutting it. For each claim marked "Not checked", do not guess at a correction. Tell me where to check it, and whether to hold it back until I have.
 
 Never invent a source, quote, or link. A shorter list of real checks is better than a complete-looking list.

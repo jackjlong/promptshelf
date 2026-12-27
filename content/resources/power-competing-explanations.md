@@ -9,7 +9,7 @@ source: "https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf"
 author: PromptShelf
 license: CC0-1.0
 variables: ["situation", "evidence", "current_explanation"]
-status: draft
+status: published
 access: full
 ---
 

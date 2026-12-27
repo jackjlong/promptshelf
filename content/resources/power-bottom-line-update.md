@@ -9,7 +9,7 @@ source: "https://en.wikipedia.org/wiki/BLUF_%28communication%29"
 author: PromptShelf
 license: CC0-1.0
 variables: ["reader", "notes", "request"]
-status: draft
+status: published
 access: full
 ---
 

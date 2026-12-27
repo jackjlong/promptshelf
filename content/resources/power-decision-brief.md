@@ -8,7 +8,7 @@ tools: []
 author: PromptShelf
 license: CC0-1.0
 variables: ["decision", "options", "priorities", "constraints"]
-status: draft
+status: published
 access: full
 ---
 
@@ -18,17 +18,17 @@ Options I am considering: {{options}}
 What matters most, in order: {{priorities}}
 Fixed limits such as budget, deadline, or commitments: {{constraints}}
 
-Work through it in this order.
+Work through these steps.
 
 1. Restate the decision in one sentence. If I have framed it too narrowly, add up to two options I have missed. Always consider "do nothing for now" as an option.
 2. Remove any option that breaks a fixed limit, and say which limit it breaks.
 3. Turn my priorities into three to five criteria. Give each a weight from 1 to 5 based on the order I gave.
-4. Compare the remaining options in a table. For each criterion, give a score from 1 to 5 and the reason in a few words. Mark a score with "guess" when my notes do not support it.
+4. Compare the remaining options in a table. For each criterion, give a score from 1 to 5 and the reason in a few words. Mark a score with "guess" when my notes do not support it. Then multiply each score by its weight and show the total for each option.
 5. Say how hard each option would be to undo, and what undoing it would cost.
 
-Then give me:
-- Your recommendation in the first line, with the main reason.
+Put these at the top of your answer, with the steps below them as support:
+- Your recommendation, with the main reason.
 - The strongest reason to choose the runner-up instead.
 - The one or two facts that would flip your recommendation, and the cheapest way to check each before I commit.
 
-Treat the scores as a way to expose trade-offs, not as proof. If the totals and your judgment disagree, tell me and explain why. If two options are too close to call, say so.
+Treat the scores as a way to expose trade-offs, not as proof. If the totals and your judgment disagree, tell me and explain why. If two options are too close to call, say so. If the decision has serious legal, medical, or financial consequences, say what I should check with a qualified professional first.

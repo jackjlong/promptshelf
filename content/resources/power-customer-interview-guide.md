@@ -9,7 +9,7 @@ source: "https://www.nngroup.com/articles/leading-questions/"
 author: PromptShelf
 license: CC0-1.0
 variables: ["learning_goal", "participant", "hypothesis", "interview_length"]
-status: draft
+status: published
 access: full
 ---
 
@@ -23,8 +23,8 @@ Length: {{interview_length}}
 Create an interview guide.
 
 1. Name the decision this interview should inform. List the two or three things I must learn to make it.
-2. Write a short, honest opening. Explain the purpose, ask permission to take notes, and say there are no right answers. Do not reveal what I hope to hear.
-3. Write six to eight main questions. Move from their situation to one recent, specific example, then to what they tried, what it cost them, and what happened next. Prefer "Tell me about the last time..." to "Would you ever...".
+2. Write a short, honest opening. Explain the purpose, ask permission to take notes or record, and say there are no right answers. Do not reveal what I hope to hear.
+3. Write up to eight main questions, and fewer if the interview is shorter than 45 minutes. Move from their situation to one recent, specific example, then to what they tried, what it cost them, and what happened next. Prefer "Tell me about the last time..." to "Would you ever...".
 4. Add one or two follow-up prompts to each question, such as "What happened then?"
 5. End by asking what I should have asked, and whether they are open to a follow-up.
 

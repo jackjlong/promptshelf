@@ -1,6 +1,6 @@
 # Research, productivity, and business prompts
 
-Research notes for the 20 draft prompts in `content/resources/power-*.md`. Sources were read on 2026-12-27.
+Research notes for the 20 prompts in `content/resources/power-*.md`. Sources were read on 2026-12-27.
 
 ## Attribution
 
@@ -24,12 +24,12 @@ Research notes for the 20 draft prompts in `content/resources/power-*.md`. Sourc
 | [Meeting decisions](../content/resources/power-meeting-decisions.md) | Productivity | Separate decisions from discussion and show missing owners | Original design; prompts.chat comparisons below |
 | [Bottom-line update](../content/resources/power-bottom-line-update.md) | Business | Bottom line up front | [BLUF](https://en.wikipedia.org/wiki/BLUF_%28communication%29) |
 | [Weekly priorities](../content/resources/power-weekly-priorities.md) | Productivity | Urgent versus important, plus a time limit | [Eisenhower Matrix](https://www.eisenhower.me/eisenhower-matrix/) |
-| [Customer interview guide](../content/resources/power-customer-interview-guide.md) | Business | Neutral questions about past behavior | [Nielsen Norman Group](https://www.nngroup.com/articles/leading-questions/) |
+| [Customer interview guide](../content/resources/power-customer-interview-guide.md) | Business | Neutral, non-leading questions; the focus on past behavior is our own addition | [Nielsen Norman Group](https://www.nngroup.com/articles/leading-questions/), which covers leading questions only |
 | [Negotiation prep](../content/resources/power-negotiation-prep.md) | Business | Compare the deal with a realistic alternative on equal terms | [Program on Negotiation, Harvard Law School](https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/) |
 | [Outside-view estimate](../content/resources/power-outside-view-estimate.md) | Productivity | Reference class forecasting | [Reference class forecasting](https://en.wikipedia.org/wiki/Reference_class_forecasting) |
 | [After-action review](../content/resources/power-after-action-review.md) | Productivity | Compare intended and actual results without blame | [After-action review](https://en.wikipedia.org/wiki/After-action_review) |
 | [If-then plan](../content/resources/power-if-then-plan.md) | Productivity | Implementation intentions | [Implementation intention](https://en.wikipedia.org/wiki/Implementation_intention) |
-| [Strongest counterargument](../content/resources/power-strongest-counterargument.md) | Research | Fair opposing case, with resistance to automatic agreement | [Sharma et al. on sycophancy](https://arxiv.org/abs/2310.13548), abstract; documents the problem, not this prompt |
+| [Strongest counterargument](../content/resources/power-strongest-counterargument.md) | Research | Fair opposing case, with resistance to automatic agreement | [Sharma et al. on sycophancy](https://arxiv.org/abs/2310.13548), abstract; documents the problem, not a method, so the prompt has no `source` field |
 | [Task brief builder](../content/resources/power-task-brief-builder.md) | Productivity | Give context and reasons, separate inputs, define success | [Anthropic prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), relevant sections |
 | [Critique and revise](../content/resources/power-critique-and-revise.md) | Productivity | Draft, feedback, refine, with a limit on passes | [Self-Refine](https://arxiv.org/abs/2303.17651), abstract |
 
@@ -57,9 +57,33 @@ Research notes for the 20 draft prompts in `content/resources/power-*.md`. Sourc
 
 ## Limits
 
-- The prompts have not been tested with any AI model. They remain drafts until someone tries them with realistic inputs.
+- The prompts have not been tested with any AI model. They were published for staging after an editorial review only, so try them with realistic inputs before launch.
 - The research papers tested their own methods on older models. Their results do not show that these prompts improve answers.
 - Chain-of-Verification answers each check separately. One chat only approximates that, so use a new chat for important checks.
 - Five methods cite Wikipedia as a readable overview, and the BLUF article carries a style warning. Harvard Business Review was offline, so Gary Klein's original premortem article was not read.
 - Wharton's [prompt library](https://gail.wharton.upenn.edu/prompt-library/) was checked, but its linked Devil's Advocate prompt would not load as text. It was not used.
 - Prompts that need current facts require web access. Verification reduces errors but does not remove them.
+
+## Review notes
+
+An independent editorial review on 2026-12-27 read all 20 prompts and changed every status to `published` for staging. None was weak enough to hold back as a draft. This was a reading review; no prompt was run against a model.
+
+**Originality.** No run of seven or more words matched the cited web pages, the CIA primer, or the 3,259 prompts in the pinned prompts.chat file, apart from one generic phrase ("work through it in this order"), since reworded. This does not rule out similar ideas. The review also read these prompts.chat entries that the original comparison missed:
+
+- **Salary Negotiation Prep Sheet Builder** (f) also covers a walk-away point, trades, scripts, and no bluffing. It handles pay talks and returns JSON; ours covers any negotiation and starts from the alternative.
+- **Customer Interview Insight Extractor** (f) analyzes a finished interview. Ours prepares for one, so they do not overlap.
+
+**Attribution.** Every cited link loaded, and the primer page numbers are correct. Two credits were too generous: the Nielsen Norman Group article covers leading questions, not past behavior, and the sycophancy paper does not describe the counterargument method. The table now says so, and that prompt no longer has a `source`.
+
+**Edits to the prompts**
+
+- **Decision brief:** asks for the weighted totals it later refers to, puts the recommendation first without conflicting instructions, and flags decisions that need a professional.
+- **Claim verification:** no longer asks for a "corrected" version of claims nobody checked.
+- **Answer from documents:** handles questions the documents answer only in part.
+- **Source synthesis:** leaves out links the assistant could not open.
+- **If-then plan:** puts health cautions before the plan instead of after it.
+- **Customer interview guide:** fits the number of questions to the time and asks permission to record.
+- **After-action review:** allows for causes outside the team's control.
+- **Weekly priorities:** treats 70 percent as a starting point. The figure is a rule of thumb, not a research finding.
+
+**Test first.** Claim verification and source credibility depend most on working web access. Decision brief depends on correct arithmetic.

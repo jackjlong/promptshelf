@@ -9,7 +9,7 @@ source: "https://en.wikipedia.org/wiki/Pre-mortem"
 author: PromptShelf
 license: CC0-1.0
 variables: ["review_date", "plan", "success_measure"]
-status: draft
+status: published
 access: full
 ---
 

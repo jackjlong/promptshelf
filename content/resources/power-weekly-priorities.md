@@ -9,7 +9,7 @@ source: "https://www.eisenhower.me/eisenhower-matrix/"
 author: PromptShelf
 license: CC0-1.0
 variables: ["tasks", "available_hours", "main_goal"]
-status: draft
+status: published
 access: full
 ---
 
@@ -25,7 +25,7 @@ The result that would make this a good week: {{main_goal}}
    - Schedule for a named later week
    - Hand over, with a suggestion for who or what kind of person
    - Drop
-3. Estimate the time for each task in "Do this week". Mark your estimates as rough. Keep the total to about 70 percent of my free hours, so there is room for surprises. If it does not fit, move tasks until it does.
+3. Estimate the time for each task in "Do this week". Mark your estimates as rough. Leave room for surprises: aim for about 70 percent of my free hours, or less if my weeks are often interrupted. If it does not fit, move tasks until it does.
 4. Choose up to three priorities. For each, tell me what finished looks like and the first step, small enough to start in 15 minutes.
 
 Give me the plan in a short table. Then tell me the hardest trade-off you made and what I am giving up.

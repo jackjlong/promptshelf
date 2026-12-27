@@ -9,7 +9,7 @@ source: "https://hapgood.us/2019/06/19/sift-the-four-moves/"
 author: PromptShelf
 license: CC0-1.0
 variables: ["source_link_or_text", "claim", "intended_use"]
-status: draft
+status: published
 access: full
 ---
 

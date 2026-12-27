@@ -9,7 +9,7 @@ source: "https://en.wikipedia.org/wiki/After-action_review"
 author: PromptShelf
 license: CC0-1.0
 variables: ["work", "intended_result", "actual_result", "notes"]
-status: draft
+status: published
 access: full
 ---
 
@@ -22,7 +22,7 @@ Notes and views from people involved: {{notes}}
 Write a review focused on learning, not blame. Describe actions, conditions, and decisions rather than judging people.
 
 1. Intended and actual. Show the gaps side by side, including results that were better than planned. If the original goal was vague, say so, because that is a finding too.
-2. Why the gaps appeared. For the two or three biggest, trace the causes back to something we could change. Separate what the notes show from what you are inferring.
+2. Why the gaps appeared. For the two or three biggest, trace the causes back as far as the notes allow. Say which causes we could change and which were outside our control. Separate what the notes show from what you are inferring.
 3. Good decision or good luck? Point out anything that worked by chance, and any sensible decision that had a bad result. Judge decisions by what people knew at the time.
 4. Keep. Name up to three practices worth repeating, and what made them work.
 5. Change. Name up to three changes. For each, give the specific new behavior, who could own it, and when we will next have a chance to use it.

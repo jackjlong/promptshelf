@@ -8,7 +8,7 @@ tools: []
 author: PromptShelf
 license: CC0-1.0
 variables: ["question", "sources", "audience"]
-status: draft
+status: published
 access: full
 ---
 
@@ -19,7 +19,7 @@ Who will read the result: {{audience}}
 
 Write a synthesis, not a summary of one source after another.
 
-First, make a short table with one row per source: its answer to my question, what that answer rests on (such as data, experience, or argument), and its most important limit. If you only have a title, excerpt, or abstract, say so in the row.
+First, make a short table with one row per source: its answer to my question, what that answer rests on (such as data, experience, or argument), and its most important limit. If you only have a title, excerpt, or abstract, say so in the row. If you cannot open a link, write "not read" and leave that source out of the synthesis. Do not describe it from memory.
 
 Then write these sections:
 

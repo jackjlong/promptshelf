@@ -9,7 +9,7 @@ source: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineerin
 author: PromptShelf
 license: CC0-1.0
 variables: ["rough_request", "intended_use", "available_context"]
-status: draft
+status: published
 access: full
 ---
 

@@ -8,7 +8,7 @@ tools: []
 author: PromptShelf
 license: CC0-1.0
 variables: ["meeting_notes", "attendees"]
-status: draft
+status: published
 access: full
 ---
 

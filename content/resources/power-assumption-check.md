@@ -8,7 +8,7 @@ tools: []
 author: PromptShelf
 license: CC0-1.0
 variables: ["plan_or_argument", "time_available"]
-status: draft
+status: published
 access: full
 ---
 
