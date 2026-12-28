@@ -1,0 +1,28 @@
+---
+import { groupResources } from '../components/collections';
+import Library from '../components/Library';
+import { getPublished } from '../components/published';
+import Layout from '../layouts/Layout.astro';
+
+const resources = await getPublished();
+---
+<Layout title="PromptShelf" description="A free, open-source library of prompts, agentic workflows, and AI skills for developers and power users.">
+  <script is:inline slot="head">
+    // The page is prerendered on Shelf. Hide it until a saved Index view can replace it.
+    try { if (localStorage.getItem('promptshelf-view') === 'index') document.documentElement.classList.add('to-index'); } catch {}
+  </script>
+  <Library client:load resources={resources} />
+  <!-- Shelf shows a selection and Index needs JavaScript, so list everything without it. -->
+  <noscript>
+    <div class="app">
+      <div class="shelf">
+        {groupResources(resources).map(({ name, items }) => (
+          <section>
+            <div class="head"><h2>All {name}</h2></div>
+            {items.map((r) => <p><a href={r.href}>{r.title}</a></p>)}
+          </section>
+        ))}
+      </div>
+    </div>
+  </noscript>
+</Layout>

@@ -1,0 +1,24 @@
+---
+import ResourcePage from '../../components/ResourcePage';
+import { getPublished } from '../../components/published';
+import type { Resource } from '../../components/resource';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  return (await getPublished()).map((resource) => ({ params: { id: resource.id }, props: { resource } }));
+}
+
+const { resource } = Astro.props as { resource: Resource };
+const home = import.meta.env.BASE_URL;
+---
+<Layout title={`${resource.title} | PromptShelf`} description={resource.description}>
+  <div class="app page" data-v="shelf">
+    <header>
+      <a class="brand" href={home}><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="30" height="30" />PromptShelf</a>
+      <a class="btn" href={home}>All prompts</a>
+    </header>
+    <main>
+      <ResourcePage client:load resource={resource} />
+    </main>
+  </div>
+</Layout>
