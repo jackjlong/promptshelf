@@ -23,7 +23,7 @@ The [example batch](examples/import-batch.json) shows the format. Its second ent
 - **Invalid entries stop the batch.** Every problem is listed and nothing is written.
 - **Duplicates are skipped.** The rest of the batch continues, so an extended batch can be run again. Read the skipped list: a match on ID or title alone may be a different resource that needs a new name.
 - **Existing files are never overwritten.** Edit them directly to make changes.
-- **Everything arrives as a draft.** After reviewing usefulness, source, and license, change `status` to `published` in the file.
+- **Everything arrives as a draft.** After [testing and reviewing](../CONTRIBUTING.md#3-test) each one, change `status` to `published` in the file.
 
 ## Batch format
 

@@ -32,21 +32,51 @@ npm run validate
 
 This checks fields, placeholders, access rules, and duplicates across the whole collection. It makes no network requests, so it cannot tell you whether a source exists, a license claim is true, or a prompt is useful.
 
-### 3. Review
+### 3. Test
+
+Run every new or materially changed prompt, workflow, or skill before it is published, including ones that only link to an external source. A change is material if it could alter what the AI does, such as new instructions, placeholders, or a different linked version. Fixing a tag or a typo usually isn't.
+
+1. **Choose inputs.** Use realistic examples that are safe to share. Run anything that changes files or systems in a disposable copy.
+2. **Write down the expected outcome first.** Make it specific enough that someone else could say whether the output met it.
+3. **Run the final wording.** Use exactly what people will copy, with the placeholders filled in. For a link, run the prompt or skill at its source.
+4. **Check the output.** Compare it with the expected outcome, and verify its facts, code, and claimed actions yourself. The AI saying it succeeded is not proof.
+5. **Fix and repeat.** After any material change, run the new wording again.
+
+If you can't access or run it, or it doesn't meet the expected outcome, leave it as a draft and say why.
+
+Record each resource's test in the pull request, or in a review note linked from it:
+
+```md
+**Resource:** ID, plus the source version or commit for a link
+**Date:**
+**Model and tool:** with versions, if known
+**Inputs:**
+**Expected outcome:** written before the run
+**Result:** what happened, how you checked it, and any failed runs and fixes
+**Limits:** what you did not test
+```
+
+Include enough detail for someone else to repeat the test. Pull requests are public, so remove secrets and private data, and quote only what you may share.
+
+Some existing resources were added before this rule. Don't describe a resource as tested unless it has a test record.
+
+### 4. Review
 
 Read each file and check it yourself:
 
 - **Useful:** It solves a specific, recurring task and adds something the library lacks.
 - **Clear:** It says what to do, what to return, and what to do when information is missing.
-- **Evidence:** Read the full prompt or linked source. Describe any realistic example you tried and what happened. If you only reviewed the wording, say so.
+- **Tested:** You read the full prompt or linked source, and its test record matches the final wording.
 - **Reusable:** Values that change are `{{placeholders}}` with descriptive names. `tools` lists only tools it depends on.
 - **Accurate:** The title and description match what it does, without inflated claims.
 - **Safe:** It contains no private data, hidden instructions, or unexplained destructive steps.
 - **Properly credited:** It meets the rules in [Attribution and licensing](#attribution-and-licensing).
 
-### 4. Publish
+### 5. Publish
 
-Change `status: draft` to `status: published` in the file, then run `npm run validate` again. The importer writes the value in quotes, which is also fine. There is no publish command.
+Once the test passes, change `status: draft` to `status: published` in the file, then run `npm run validate` again. The importer writes the value in quotes, which is also fine. There is no publish command.
+
+Before merging, someone who didn't write or test the resource checks it and its test record. You don't need to find a reviewer; the maintainer arranges this.
 
 `published` means the resource is included in the next site build. The site has no live deployment yet.
 
@@ -100,4 +130,4 @@ The automated tests do not cover focus. After changing search, the palette, or t
 
 ## Open a pull request
 
-Keep it to one topic. Say what changed and how you checked it. For resources, include the source and the scope of your review.
+Keep it to one topic. Say what changed and how you checked it. For resources, include the source and the [test record](#3-test) for each one.
