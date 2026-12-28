@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { isEdited, tokenize, valueOf, type Resource, type Values } from './resource';
+import { splitMatches } from './search';
 
 const Svg = ({ className = '', children }: { className?: string; children: ReactNode }) => (
   <svg className={`ic ${className}`} viewBox="0 0 18 18" aria-hidden="true">
@@ -16,6 +17,10 @@ export const CloseIcon = () => <Svg><path d="m4.5 4.5 9 9m0-9-9 9" /></Svg>;
 const CopyIcon = () => <Svg><rect x="6" y="6" width="10" height="10" rx="3" /><path d="M12 3.2A2.5 2.5 0 0 0 10 2H4.5A2.5 2.5 0 0 0 2 4.5V10a2.5 2.5 0 0 0 1.2 2" /></Svg>;
 const DoneIcon = () => <Svg><path d="m3.5 9.5 3.5 3.5 7.5-8" /></Svg>;
 const LinkIcon = () => <Svg><path d="M7 4H5a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-2M10 2h6v6M16 2 8 10" /></Svg>;
+
+/** Text with the searched words picked out. */
+export const Highlight = ({ text, words }: { text: string; words: readonly string[] }) =>
+  splitMatches(text, words).map((part, i) => (i % 2 ? <span className="hit" key={i}>{part}</span> : part));
 
 export interface Actions {
   isFavorite: (id: string) => boolean;

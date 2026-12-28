@@ -37,8 +37,12 @@ svg{display:block}
 .brand img{flex:none}
 .search{position:relative;max-width:600px;width:100%;padding:0 12px;justify-self:center}
 .search .ic{position:absolute;left:25px;top:12px;color:var(--mut);pointer-events:none}
-.search input{width:100%;height:42px;padding:0 12px 0 40px;border:0;border-radius:14px;background:var(--soft);font-size:16px;-webkit-appearance:none;appearance:none}
+.search input{width:100%;height:42px;padding:0 62px 0 40px;border:0;border-radius:14px;background:var(--soft);font-size:16px;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:var(--mut);opacity:1}
+.hint{position:absolute;right:18px;top:7px;height:28px;padding:0 8px;border-radius:8px;color:var(--mut)}
+kbd{font:500 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;white-space:nowrap}
+.hit{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btn{height:42px;padding:0 14px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--soft);transition:background .15s,transform .15s}
 .btn:active,.star:active{transform:scale(.96)}
 .btn.main{background:var(--ink);color:var(--bg)}
@@ -112,6 +116,7 @@ summary .chev{transition:transform .15s}
 .rows{padding:0 0 14px 18px}
 .item+.item{border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:2px;border-radius:10px}
+.row.current{background:var(--soft)}
 .row .open{flex:1;min-width:0;height:50px;padding:0 12px 0 8px;display:grid;grid-template-columns:16px minmax(0,4fr) minmax(0,6fr);align-items:center;gap:14px;border-radius:10px}
 .row .open:focus-visible{outline-offset:-2px}
 .row .open>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -160,11 +165,31 @@ summary .chev{transition:transform .15s}
 .empty h2{font-size:22px;overflow-wrap:anywhere}
 .empty .btn{margin-top:12px}
 
+/* Search palette, below the drawer so a preview can open over it */
+.palette{position:fixed;z-index:3;top:min(12vh,96px);left:50%;transform:translateX(-50%);width:600px;max-width:calc(100% - 32px);max-height:min(560px,76vh);display:flex;flex-direction:column;border-radius:20px;background:#1e1d1c;box-shadow:0 18px 60px #0009,inset 0 0 0 1px #fff3e01f;overflow:hidden}
+.palette[hidden],.options[hidden]{display:none}
+.palette .search{flex:none;max-width:none;padding:0;border-bottom:1px solid var(--line)}
+.palette .search .ic{left:18px;top:18px}
+.palette .search input{height:54px;padding:0 14px 0 48px;border-radius:0;background:none}
+.palette .search input:focus-visible{outline:0} /* The caret and the selected option show focus. */
+.options{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px;scroll-padding:6px}
+.option{display:flex;align-items:center;gap:14px;min-height:54px;padding:7px 12px;border-radius:12px;cursor:pointer}
+.option[aria-selected=true]{background:#302e2b}
+.option>div{flex:1;min-width:0}
+.option b,.option .sum{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.option b{font-size:14px;font-weight:550}
+.option .sum,.option small{font-size:13px;color:var(--mut)}
+.palette .empty{padding:48px 24px}
+.foot{flex:none;display:flex;align-items:center;gap:18px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot kbd{padding:3px 5px;border-radius:5px;background:#ffffff12;color:var(--ink)}
+.foot button{margin-left:auto;border-radius:6px}
+
 /* Drawer and mobile sheet */
-.scrim{position:fixed;inset:0;z-index:3;background:#0000008c;opacity:0;visibility:hidden;transition:.28s}
+.scrim{position:fixed;inset:0;z-index:3;background:#0000008c;opacity:0;visibility:hidden;pointer-events:none;transition:.28s}
 .sheet{position:fixed;z-index:4;inset:12px 12px 12px auto;width:400px;max-width:calc(100% - 24px);display:flex;flex-direction:column;padding:22px;border-radius:24px;background:var(--sheet);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:0 18px 60px #0009,inset 0 0 0 1px #fff3e014;visibility:hidden;opacity:0;transform:translateX(40px);transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .25s,visibility .38s}
 .sheet:focus{outline:0}
-.on .scrim,.on .sheet{opacity:1;visibility:visible;transform:none}
+.scrim.show,.on .scrim,.on .sheet{opacity:1;visibility:visible;transform:none}
+.scrim.show,.on .scrim{pointer-events:auto} /* A scrim that is fading out must not catch clicks. */
 /* Visible from the first frame, because a hidden dialog cannot take focus. */
 .on .sheet{transition:transform .38s cubic-bezier(.2,.9,.25,1),opacity .25s,visibility 0s}
 .sheet .title{padding-right:48px}
@@ -176,6 +201,8 @@ summary .chev{transition:transform .15s}
  .only[aria-pressed=true]:hover{background:var(--ink)}
  .star:hover{color:var(--ink)}
  .head button:hover{color:var(--accent)}
+ .hint:hover,.foot button:hover{color:var(--ink)}
+ .hint:hover{background:#ffffff12}
  .feat:hover .art svg{transform:translate(-5px,-4px)}
  .rest .card:hover h3{color:var(--accent)}
  .row:hover{background:var(--soft)}
@@ -198,7 +225,7 @@ summary .chev{transition:transform .15s}
  .switch button{width:42px;padding:0}.switch span{display:none}
  .brand{gap:5px;font-size:16px}.brand img{width:24px;height:24px}
  .app header{grid-template-columns:1fr auto auto;gap:12px 10px;padding:14px 16px 12px}
- .search{grid-row:2;grid-column:1/-1;max-width:none;padding:0}.search .ic{left:13px}
+ .app header .search{grid-row:2;grid-column:1/-1;max-width:none;padding:0}.app header .search .ic{left:13px}.hint{right:7px}
  .shelf{padding:14px 16px 24px}
  .pair,.rest{grid-template-columns:1fr}
  .groups{padding:6px 16px 20px}.rows{padding-left:0}.row .open{grid-template-columns:16px minmax(0,1fr);gap:10px}.row .sum{display:none}
