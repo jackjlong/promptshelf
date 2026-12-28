@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { isEdited, tokenize, valueOf, type Resource, type Values } from './resource';
 import { splitMatches } from './search';
 
@@ -81,13 +81,25 @@ export function StarButton({ resource, actions }: { resource: Resource; actions:
   );
 }
 
-function Field({ variable, value, onChange }: { variable: string; value: string; onChange: (value: string) => void }) {
+/** Return moves to the next field. Shift+Return adds a line, as pasting does. */
+function nextField(e: KeyboardEvent<HTMLTextAreaElement>) {
+  if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+  e.preventDefault();
+  const fields = [...e.currentTarget.closest('.txt')!.querySelectorAll('textarea')];
+  fields[fields.indexOf(e.currentTarget) + 1]?.focus();
+}
+
+/**
+ * A placeholder edited in place. A textarea cannot size itself to its text in
+ * every browser, so an invisible copy of the value sets the size and draws the
+ * fill. Punctuation follows the copy, which keeps it on the value's last word.
+ */
+function Field({ variable, value, after, onChange }: { variable: string; value: string; after: string; onChange: (value: string) => void }) {
   const label = `[${variable}]`;
   return (
-    <mark className="ph">
-      <span aria-hidden="true">{value || label}</span>
-      <input
-        type="text"
+    <mark className={`ph${value.includes('\n') ? ' lines' : ''}${after ? ' punct' : ''}`}>
+      <textarea
+        rows={1}
         value={value}
         placeholder={label}
         aria-label={variable}
@@ -95,8 +107,11 @@ function Field({ variable, value, onChange }: { variable: string; value: string;
         autoCapitalize="off"
         spellCheck={false}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={nextField}
         onBlur={() => value && !value.trim() && onChange('')}
       />
+      <span className="fill" aria-hidden="true"><span className="size">{value || label}</span></span>
+      {after && <span className="after">{after}</span>}
     </mark>
   );
 }
@@ -130,10 +145,7 @@ export function Detail({ resource: r, values, onValues, actions, say, page = fal
             'text' in t ? (
               <Fragment key={i}>{t.text}</Fragment>
             ) : (
-              <span className="nb" key={i}>
-                <Field variable={t.variable} value={valueOf(values, t.variable)} onChange={(v) => onValues({ ...values, [t.variable]: v })} />
-                {t.after}
-              </span>
+              <Field key={i} variable={t.variable} value={valueOf(values, t.variable)} after={t.after} onChange={(v) => onValues({ ...values, [t.variable]: v })} />
             ),
           )}
         </div>

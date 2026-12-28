@@ -4,7 +4,7 @@ html{scrollbar-gutter:stable;scroll-padding-top:90px;background:#131312;color-sc
 html.locked{overflow:hidden}
 body{margin:0}
 body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,dl,dd{margin:0}
 a{color:inherit;text-decoration:none}
@@ -24,7 +24,7 @@ svg{display:block}
 /* App */
 .app{
  /* Graphite */
- --bg:#131312;--ink:#f3efe8;--mut:#aaa59d;--line:#292826;--accent:#aebfe6;--soft:#242321;--sheet:#1e1d1ceb;--mark:#35405c;--pill:#43403c;--card:#1c1b1a;--card-hi:#232220;
+ --bg:#131312;--ink:#f3efe8;--mut:#aaa59d;--line:#292826;--accent:#aebfe6;--soft:#242321;--sheet:#1e1d1ceb;--mark:#35405c;--mark-rest:#262a35;--mark-focus:#2a3247;--pill:#43403c;--card:#1c1b1a;--card-hi:#232220;
  /* Featured blue (a) and lavender (b) */
  --a-bg:#1b2836;--a-hi:#263a4c;--a-panel:#10181f;--a-line:#2a3a49;--a-mut:#b9c6d2;--a-bar:#64819c;--a-text:#b8c5d2;--a-btn:#44709f;
  --b-bg:#272336;--b-hi:#393250;--b-node:#3c3553;--b-main:#7a6ab2;--b-mut:#c8c2d6;--b-line:#9f92c8;--b-text:#ece8f6;--b-dot:#c3b8e6;
@@ -132,15 +132,25 @@ summary .chev{transition:transform .15s}
 .detail{display:flex;flex-direction:column;min-height:0;flex:1}
 .detail .title{font-size:25px;margin-bottom:8px}
 .txt{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:18px 0 14px;padding:16px 0;border-block:1px solid var(--line);white-space:pre-wrap;overflow-wrap:break-word;line-height:1.62}
-.txt mark{background:var(--mark);color:inherit;border-radius:5px;padding:1px 5px}
-.nb{white-space:nowrap}
-.txt .ph{position:relative;display:inline-block;max-width:min(260px,calc(100% - 8px));overflow:clip;white-space:pre;line-height:1.2;vertical-align:baseline}
-.ph span{opacity:0}
-.ph input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:1px 5px;border:0;border-radius:inherit;background:none;line-height:inherit;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
-.ph input::placeholder{color:inherit;opacity:1}
-.ph input:focus{outline:0}
-.ph:focus-within{outline:2px solid var(--accent);outline-offset:-1px}
-@media(pointer:coarse){.ph{font-size:16px}}
+/* An editable placeholder. The text is in the textarea; .size is its invisible twin, and .fill the tint behind it. */
+.txt .ph{--tint:var(--mark-rest);position:relative;display:inline-block;max-width:100%;padding:0 4px;background:none;color:inherit;vertical-align:top}
+.ph.punct{padding-right:9px}
+.ph textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:inherit;border:0;background:none;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;-webkit-appearance:none;appearance:none}
+.ph textarea::placeholder{color:var(--accent);opacity:1}
+.ph textarea:focus{outline:0}
+.fill{border-radius:3px;background:var(--tint);box-shadow:0 0 0 3px var(--tint);-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .15s,box-shadow .15s}
+.fill::after{content:"\200b"} /* Gives a trailing line break its line. */
+.size{opacity:0}
+.after{position:relative;left:3px;display:inline-block;width:0} /* No width, so it never wraps away from the value. */
+.txt .ph:focus-within{--tint:var(--mark-focus)}
+.ph:focus-within .fill{outline:2px solid var(--accent);outline-offset:2px}
+.ph textarea:focus::placeholder{color:var(--mut)}
+/* A value with line breaks, such as a log, becomes one block. */
+.txt .ph.lines{width:100%;margin-block:4px;padding:5px 9px;border-radius:6px;background:var(--tint);transition:background .15s}
+.lines .fill{background:none;box-shadow:none}
+.ph.lines:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.ph.lines:focus-within .fill{outline:0}
+@media(pointer:coarse){.txt{font-size:16px}}
 .detail .acts{justify-content:flex-start}
 .sheet .btn.copy{min-width:0}
 .sheet .detail .d{flex:none}
@@ -197,6 +207,8 @@ summary .chev{transition:transform .15s}
 .toast{position:fixed;z-index:5;left:50%;bottom:20px;transform:translate(-50%,12px);padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(hover:hover){
+ .txt .ph:hover:not(:focus-within){--tint:var(--mark)}
+ .ph:hover textarea:not(:focus)::placeholder{color:var(--ink)}
  .btn:not(.main):hover{background:color-mix(in srgb,var(--ink) 11%,var(--soft))}
  .only[aria-pressed=true]:hover{background:var(--ink)}
  .star:hover{color:var(--ink)}

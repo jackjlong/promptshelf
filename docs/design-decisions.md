@@ -59,7 +59,8 @@ The alternatives describe the tradeoffs of each choice. Lettered options were co
 
 - **Decision:** Placeholders are edited directly inside the prompt text, and Copy uses the entered values.
 - **Why:** Each value is written in context, and the result is visible before copying.
-- **Alternatives:** A separate form splits fields from the text. Editing after pasting makes placeholders easy to miss. Making the whole prompt editable risks accidental changes.
+- **Refinement:** Option A, inline, with a touch of option C, read first. Fields stay editable at all times, but their blue fill is quiet at rest so the prompt reads as text. Hover brings back the full fill, and focus adds an accent ring. Long values wrap in place, and values with line breaks, such as logs, become one block. Neither is cut off or scrolls on its own.
+- **Alternatives:** Option B, a form above the text, splits fields from their context. Option C, read first, is the calmest to read but puts a Customize step before editing. Option D, guided, fills one field at a time, which is slow when only one matters. Editing after pasting makes placeholders easy to miss. Making the whole prompt editable risks accidental changes.
 
 ### Search-led desktop header
 
@@ -111,7 +112,7 @@ These are the values of the approved [Graphite theme](#graphite-theme), shared b
 | Lines | `#292826` |
 | Accent | `#aebfe6` |
 | Soft fill | `#242321` |
-| Placeholder fill | `#35405c` |
+| Placeholder fill: rest, hover, focus | `#262a35`, `#35405c`, `#2a3247` |
 | Selected view | `#43403c` |
 | Compact card, hover | `#1c1b1a`, `#232220` |
 
@@ -122,7 +123,7 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 - System sans-serif stack, 15px with 1.5 line height. Illustrations also use system monospace.
 - Featured heading 25px, Shelf section headings 22px, Index group headings 18px at weight 550, detail heading 25px, featured title 21px, brand 19px at weight 625 (16px in the narrow fallback), compact card titles 16px. Other headings use weight 600.
 - Compact card summaries are 13.5px. Index titles are 14px at weight 550; summaries are 13px.
-- Prompt text is 15px with 1.62 line height. Placeholder inputs are 16px on coarse pointers.
+- Prompt text is 15px with 1.62 line height, or 16px on coarse pointers. Placeholders match the text around them.
 
 ### Drawer
 
@@ -132,6 +133,13 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 - Takes keyboard focus as it opens, before the slide finishes.
 - Closes with the close button, the scrim, or Escape. The header, view, and palette are inert while it is open.
 - Focus returns to where the preview was opened: the card or row, the search field, or the palette.
+
+### Placeholder fields
+
+- Empty fields show `[label]` in the accent color. Entered values use the text color, so what is left to fill in stands out.
+- The fill follows each line of a wrapped value, and a full stop, comma, colon, or semicolon after a field stays with its last word. A value with line breaks is a full-width block with a 6px radius, and that punctuation sits inside it.
+- Return moves to the next field and does nothing in the last one, so focus is never lost. Shift+Return adds a line. Pasted line breaks are kept.
+- The drawer and resource pages use the same fields. In the drawer, the prompt text scrolls; on a page, the page does.
 
 ### Search keyboard and focus
 
