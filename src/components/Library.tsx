@@ -219,7 +219,10 @@ export default function Library({ resources }: { resources: Resource[] }) {
   return (
     <div className={`app${ready ? '' : ' boot'}${open ? ' on' : ''}`} data-v={view} ref={app}>
       <header ref={header}>
-        <h1 className="brand">PromptShelf</h1>
+        <h1 className="brand">
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={30} height={30} />
+          PromptShelf
+        </h1>
         <div className="search">
           <SearchIcon />
           <input ref={input} type="search" placeholder="Search the library" aria-label="Search the library" autoComplete="off" spellCheck={false} value={query} onChange={(e) => search(e.target.value)} />

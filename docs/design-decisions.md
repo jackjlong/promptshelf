@@ -18,6 +18,12 @@ The alternatives describe the tradeoffs of each choice. Lettered options were co
 - **Why:** Warm neutrals soften the contrast of a dark page. Tonal cards separate without a grid of outlines, and the muted gradients keep the featured pair as the focal point.
 - **Alternatives:** Original B used a near-black `#0a0a0b` page. Smoke (`#0b0b0b`) kept outlined cards with no fill at rest. Umber (`#1b1917`) was browner, with outlined cards and a tan accent. The earlier light palettes gave Shelf and Index separate colors. None of these is in the app, and there is no theme switch.
 
+### Fan logo
+
+- **Decision:** Option C3, Fan. A warm ivory sheet marked `>_` sits on rotated lavender and blue sheets. One file, [`logo.svg`](../public/logo.svg), is the favicon and the 30px mark beside the PromptShelf wordmark in the library and resource page headers.
+- **Why:** The stacked sheets suggest a collection, and `>_` suggests prompts. The ivory, lavender, and blue echo the Graphite text and featured pair. A single file keeps the favicon and headers identical.
+- **Alternatives:** Paper and Keycap were the other two marks compared in the header. The text-only wordmark had no mark to use as a favicon. None of the three was chosen.
+
 ### Curated Shelf with a grouped Index
 
 - **Decision:** Shelf is a selection: the featured pair, then Development, Testing, and Research with three handpicked resources each. Index holds everything in flat, collapsible groups with counts. "View all" on a Shelf section opens Index at that group, expanded. Searching or showing favorites covers the whole library from either view and lists the matches by group, all open.
@@ -105,7 +111,7 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 ### Type
 
 - System sans-serif stack, 15px with 1.5 line height. Illustrations also use system monospace.
-- Featured heading 25px, Shelf section headings 22px, Index group headings 18px at weight 550, detail heading 25px, featured title 21px, brand 17px, compact card titles 16px. Other headings use weight 600.
+- Featured heading 25px, Shelf section headings 22px, Index group headings 18px at weight 550, detail heading 25px, featured title 21px, brand 19px at weight 625 (16px in the narrow fallback), compact card titles 16px. Other headings use weight 600.
 - Compact card summaries are 13.5px. Index titles are 14px at weight 550; summaries are 13px.
 - Prompt text is 15px with 1.62 line height. Placeholder inputs are 16px on coarse pointers.
 
