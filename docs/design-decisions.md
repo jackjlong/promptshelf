@@ -67,6 +67,14 @@ The alternatives describe the tradeoffs of each choice. Lettered options were co
 - **Why:** Search gets the most space, and every control stays in one row.
 - **Alternatives:** Option B, library tabs, puts Shelf and Index in a second row beside a smaller search field. Option C, a side rail, moves the view and favorites controls to an icon rail on the left. Neither was chosen for desktop, and neither is in the app.
 
+### Inline search with a command palette
+
+- **Decision:** Option D, inline and palette. Typing in the header filters the page at once, as before. ⌘K or Ctrl K, or the small shortcut hint inside the search field, opens the same search as a palette. Both share one query, one set of results, and one selection. Arrow keys move the selection and Enter opens the existing side preview. Escape goes back one step: preview, palette, list, then an empty search.
+- **Refinement:** The prototype had a large "Open palette" button above the results. The quiet hint in the header replaces it, so the palette stays discoverable without competing with the content.
+- **Why:** Inline results suit browsing and comparing, with Copy and Star in reach. The palette suits jumping to a known prompt by keyboard from anywhere on the page. Sharing state means switching between them loses nothing.
+- **Alternatives:** Option A, instant list, is the simplest but has no quick way in from further down the page except `/`. Option B, palette only, hides search behind a dialog and loses results on the page. Option C, a dropdown with a preview, covers the page and adds a second kind of preview beside the drawer. None of the three was chosen.
+- **Result order:** Results stay [grouped](#curated-shelf-with-a-grouped-index), where the prototype used a flat list. Title matches come first in each group, and groups containing one come first, so the first result is a title match whenever there is one.
+
 ### Mobile out of scope
 
 - **Decision:** Mobile is not being designed or developed now. The existing narrow layout stays only as a fallback.
@@ -88,6 +96,7 @@ These describe the prototype as built. They are not approved requirements and ma
 - **Superseded Index:** The list column was `minmax(260px, 34%)` and a detail pane took the rest. The approved full-width rows replace it.
 - **Superseded header:** Search was right-aligned with a 360px maximum width, after the wordmark and view switch. The approved search-led header replaces it.
 - **Header:** Search is centered in the free space, 600px maximum width including 12px side padding. Header gaps are 12px. The view switch has 13px labels and a 12px radius.
+- **Search palette:** 600px wide, 560px maximum height, 20px radius, on `#1e1d1c` over the drawer's scrim. Options are 54px high with the title, summary, and group. The selected option is `#302e2b`; the selected inline row uses the soft fill. Matched words use the accent color.
 - **Controls:** Main buttons and stars are 42px high with a 14px radius, except in Index rows. View buttons are 36px high.
 
 ### Colors
@@ -121,7 +130,21 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 - Background `#1e1d1ceb` with a 30px blur and 1.7 saturation, over a `#0000008c` scrim.
 - Slides in from 40px over 0.38s. Reduced-motion settings disable animation.
 - Takes keyboard focus as it opens, before the slide finishes.
-- Closes with the close button, the scrim, or Escape. The header and view are inert while it is open.
+- Closes with the close button, the scrim, or Escape. The header, view, and palette are inert while it is open.
+- Focus returns to where the preview was opened: the card or row, the search field, or the palette.
+
+### Search keyboard and focus
+
+- `/` focuses the search field. ⌘K or Ctrl K opens and closes the palette, and does nothing while a preview is open.
+- With an empty query, the palette lists the whole library, or only favorites if that filter is on. The header field has no selection until a search starts.
+- Moving through the inline results skips closed groups and leaves them closed. The palette lists every result.
+- The selection wraps at both ends, and resets when the search or favorites filter changes.
+- Focus stays in the search field while the selection moves, exposed through `aria-activedescendant`. The number of results is announced when the search changes, by the palette while it is open and by the page otherwise. Opening or closing the palette does not repeat it.
+- The palette's result list is not a Tab stop. Tab moves between its search field and the "Back to list" button.
+- Closing the palette returns focus to where it was opened, and scrolls there if needed:
+  - From a row in the results or Index, focus goes to the row of the prompt now selected, so the selection made in the palette is kept. If the selection did not change, focus returns to the same link or button. If that row is gone or in a closed group, focus goes to the search field.
+  - From a card or a group heading, focus returns to it, or to the search field if it is gone.
+  - From the header, focus goes to the search field.
 
 ### Breakpoint and narrow fallback
 
