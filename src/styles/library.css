@@ -135,6 +135,7 @@ summary .chev{transition:transform .15s}
 /* An editable placeholder. The text is in the textarea; .size is its invisible twin, and .fill the tint behind it. */
 .txt .ph{--tint:var(--mark-rest);position:relative;display:inline-block;max-width:100%;padding:0 4px;background:none;color:inherit;vertical-align:top}
 .ph.punct{padding-right:9px}
+.ph.stacked{margin-bottom:5px} /* Another labeled field follows on the next line. */
 .ph textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:inherit;border:0;background:none;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;-webkit-appearance:none;appearance:none}
 .ph textarea::placeholder{color:var(--accent);opacity:1}
 .ph textarea:focus{outline:0}

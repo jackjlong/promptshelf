@@ -138,6 +138,7 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 
 - Empty fields show `[label]` in the accent color. Entered values use the text color, so what is left to fill in stands out.
 - The fill follows each line of a wrapped value, and a full stop, comma, colon, or semicolon after a field stays with its last word. A value with line breaks is a full-width block with a 6px radius, and that punctuation sits inside it.
+- Labeled fields on consecutive lines, such as Expected and Actual, have 5px of extra space between them, so their fills do not touch. Fields inside sentences and the text around them keep the normal line spacing. A multiline block keeps its own 4px margins instead.
 - Return moves to the next field and does nothing in the last one, so focus is never lost. Shift+Return adds a line. Pasted line breaks are kept.
 - The drawer and resource pages use the same fields. In the drawer, the prompt text scrolls; on a page, the page does.
 
