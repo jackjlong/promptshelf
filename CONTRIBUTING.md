@@ -85,6 +85,19 @@ npm run canary
 
 For site changes, also try the affected pages with `npm run dev`, and check [Design decisions](docs/design-decisions.md) before changing approved behavior.
 
+### Search palette in a browser
+
+The automated tests do not cover focus. After changing search, the palette, or the preview, run these steps in Chromium with `npm run dev`. Use Ctrl K in place of ⌘K outside macOS. Start each one from a fresh reload.
+
+1. **Selection survives closing.** Search for `test`, press Tab until the second result's title has focus, then press ⌘K, Down 20 times, and Escape. The prompt that was selected in the palette is focused, highlighted, and in view.
+2. **Unchanged selection.** Search for `test`, focus a result's star, then press ⌘K and Escape. The same star has focus.
+3. **Closed group.** Search for `test`, close the last group, and focus a result in the first group. Press ⌘K, then Up until a prompt from the closed group is selected, then Escape. The search field has focus and the group is still closed.
+4. **Row is gone.** On Shelf, search for `test`, focus a result, press ⌘K, clear the query, and press Escape. The search field has focus.
+5. **From the header.** Search for `test`, press ⌘K, Down 20 times, and Escape. The search field has focus, and the selected row is highlighted and in view.
+6. **Escape order.** Search for `test`, focus a result, and press ⌘K, Down, and Enter. Escape closes the preview, then the palette, then clears the search.
+7. **Tab order.** In the palette, Tab goes from the search field to "Back to list" without stopping on the results.
+8. **Announcements.** With a screen reader, or by watching the two `role="status"` elements, change the query in the palette. The count is announced once, from inside the dialog. Opening and closing the palette announces nothing.
+
 ## Open a pull request
 
 Keep it to one topic. Say what changed and how you checked it. For resources, include the source and the scope of your review.

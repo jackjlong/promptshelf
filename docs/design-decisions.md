@@ -139,8 +139,12 @@ The featured cards are 155° gradients: blue `#263a4c` to `#1b2836` with muted t
 - With an empty query, the palette lists the whole library, or only favorites if that filter is on. The header field has no selection until a search starts.
 - Moving through the inline results skips closed groups and leaves them closed. The palette lists every result.
 - The selection wraps at both ends, and resets when the search or favorites filter changes.
-- Focus stays in the search field while the selection moves, exposed through `aria-activedescendant`. The number of results is announced.
-- Closing the palette returns focus to the card, row, or group it was opened from, or to the search field if that is gone or was in the header.
+- Focus stays in the search field while the selection moves, exposed through `aria-activedescendant`. The number of results is announced when the search changes, by the palette while it is open and by the page otherwise. Opening or closing the palette does not repeat it.
+- The palette's result list is not a Tab stop. Tab moves between its search field and the "Back to list" button.
+- Closing the palette returns focus to where it was opened, and scrolls there if needed:
+  - From a row in the results or Index, focus goes to the row of the prompt now selected, so the selection made in the palette is kept. If the selection did not change, focus returns to the same link or button. If that row is gone or in a closed group, focus goes to the search field.
+  - From a card or a group heading, focus returns to it, or to the search field if it is gone.
+  - From the header, focus goes to the search field.
 
 ### Breakpoint and narrow fallback
 

@@ -35,6 +35,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const [open, setOpen] = useState(false);
   const [palette, setPalette] = useState(false);
   const [selected, setSelected] = useState<string | null>(null); // Shared by the inline results and the palette.
+  const [announce, setAnnounce] = useState(true); // Off once the palette opens or closes, until the results change again.
   const [mac, setMac] = useState(true);
   const { valuesOf, setValues } = useEdits(resources);
   const { favorites, toggle } = useFavorites();
@@ -50,6 +51,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const onlyButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<string | null>(null); // The resource to focus after the drawer closes, or '' for the search field.
   const beforePalette = useRef<HTMLElement | null>(null);
+  const firstInPalette = useRef<string | undefined>(undefined); // The palette's selection as it opened.
   const selectOnOpen = useRef(false);
   const refocusStar = useRef(false);
   const jumpTo = useRef<GroupName | null>(null);
@@ -61,6 +63,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const filtering = only || searching;
   const list = resources.filter((r) => (!only || saved.includes(r.id)) && words.every((w) => index.get(r.id)!.includes(w)));
   const groups = titleMatchesFirst(groupResources(list), words);
+  const results = groups.flatMap((g) => g.items);
 
   useEffect(() => {
     try {
@@ -95,12 +98,21 @@ export default function Library({ resources }: { resources: Resource[] }) {
   }, [open]);
 
   useBrowserLayoutEffect(() => {
-    if (palette) paletteInput.current!.focus(quiet);
-    else if (beforePalette.current) {
-      beforePalette.current.focus(quiet);
-      // It may be gone, or hidden in a closed group, if the search changed.
-      if (document.activeElement !== beforePalette.current) input.current?.focus(quiet);
+    const chosen = currentOf(results, selected)?.id;
+    if (palette) {
+      firstInPalette.current = chosen;
+      paletteInput.current!.focus(quiet);
+    } else if (beforePalette.current) {
+      let target: HTMLElement | null = beforePalette.current;
       beforePalette.current = null;
+      // Focusing a row selects it, so a row must hand over to the selection made in the palette.
+      if (target.closest('.row') && (chosen !== firstInPalette.current || !target.isConnected)) {
+        target = chosen ? document.getElementById(rowId(chosen)) : null;
+      }
+      target?.focus(quiet);
+      // The target may be gone, or hidden in a closed group.
+      if (!target || document.activeElement !== target) input.current?.focus(quiet);
+      else if (target !== input.current) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
   }, [palette]);
 
@@ -131,12 +143,14 @@ export default function Library({ resources }: { resources: Resource[] }) {
   const search = (value: string) => {
     setQuery(value);
     setSelected(null);
+    setAnnounce(true);
     setCollapsed(new Set());
     top();
   };
   const filterFavorites = (value: boolean) => {
     setOnly(value);
     setSelected(null);
+    setAnnounce(true);
     setCollapsed(new Set());
     top();
   };
@@ -147,13 +161,17 @@ export default function Library({ resources }: { resources: Resource[] }) {
   };
 
   // The palette lists every result. Inline, rows in closed groups are skipped, and there is nothing to select while browsing.
-  const results = groups.flatMap((g) => g.items);
   const choices = palette ? results : searching ? groups.filter((g) => isOpen(g.name)).flatMap((g) => g.items) : [];
   const current = currentOf(choices, selected);
   const openPalette = () => {
     const from = document.activeElement as HTMLElement | null;
     beforePalette.current = from && main.current!.contains(from) ? from : input.current;
+    setAnnounce(false);
     setPalette(true);
+  };
+  const closePalette = () => {
+    setAnnounce(false);
+    setPalette(false);
   };
   const onSearchKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (!current || e.nativeEvent.isComposing || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -224,7 +242,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
           setOpen(false);
         } else if (palette) {
           e.preventDefault();
-          setPalette(false);
+          closePalette();
         } else if (query) {
           e.preventDefault();
           search('');
@@ -232,7 +250,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
         }
       } else if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && !open) {
         e.preventDefault();
-        if (palette) setPalette(false);
+        if (palette) closePalette();
         else openPalette();
       } else if (e.key === '/' && !open && !e.metaKey && !e.ctrlKey && !target.matches?.('input')) {
         e.preventDefault();
@@ -275,6 +293,7 @@ export default function Library({ resources }: { resources: Resource[] }) {
     picks: ids.flatMap((id) => resources.find((r) => r.id === id) ?? []),
   })).filter((s) => s.picks.length > 0);
   const term = query.trim();
+  const status = announce && searching ? `${list.length} ${list.length === 1 ? 'result' : 'results'}` : '';
   const empty = {
     title: term ? `No matches for “${term}”` : only ? 'No favorites yet' : 'No prompts yet',
     hint: term ? (only ? 'You are searching favorites only.' : 'Try a shorter word, such as “test”.') : only ? 'Select the star on a prompt to keep it here.' : 'Published prompts will appear here.',
@@ -370,13 +389,13 @@ export default function Library({ resources }: { resources: Resource[] }) {
         )}
       </main>
 
-      <p className="sr" role="status">{searching ? `${list.length} ${list.length === 1 ? 'result' : 'results'}` : ''}</p>
-      {palette && <div className="scrim show" onClick={() => setPalette(false)} />}
+      <p className="sr" role="status">{palette ? '' : status}</p>
+      {palette && <div className="scrim show" onClick={closePalette} />}
       {/* Pressing the mouse outside the input must not take focus from it. */}
       <div className="palette" role="dialog" aria-modal="true" aria-label="Search palette" hidden={!palette} ref={paletteBox} onMouseDown={(e) => { if (e.target !== paletteInput.current) e.preventDefault(); }}>
         {palette && (
-          <Palette input={paletteInput} label={only ? 'Search favorites' : 'Search the library'} query={query} words={words} results={results} current={current} empty={empty}
-            onQuery={search} onKeyDown={onSearchKey} onSelect={(r) => setSelected(r.id)} onOpen={(r) => show(r, true)} onClose={() => setPalette(false)} />
+          <Palette input={paletteInput} label={only ? 'Search favorites' : 'Search the library'} query={query} words={words} results={results} current={current} empty={empty} status={status}
+            onQuery={search} onKeyDown={onSearchKey} onSelect={(r) => setSelected(r.id)} onOpen={(r) => show(r, true)} onClose={closePalette} />
         )}
       </div>
       <div className="scrim" onClick={() => setOpen(false)} />

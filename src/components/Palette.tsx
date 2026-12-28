@@ -11,6 +11,7 @@ interface PaletteProps {
   results: readonly Resource[];
   current?: Resource;
   empty: { title: string; hint: string };
+  status: string;
   onQuery: (query: string) => void;
   onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void;
   onSelect: (resource: Resource) => void;
@@ -21,7 +22,7 @@ interface PaletteProps {
 export const optionId = (id: string) => `option-${id}`;
 
 /** A second view of the library's search. All state lives in Library, so the inline results always agree. */
-export function Palette({ input, label, query, words, results, current, empty, onQuery, onKeyDown, onSelect, onOpen, onClose }: PaletteProps) {
+export function Palette({ input, label, query, words, results, current, empty, status, onQuery, onKeyDown, onSelect, onOpen, onClose }: PaletteProps) {
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     list.current!.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
@@ -47,7 +48,10 @@ export function Palette({ input, label, query, words, results, current, empty, o
           onKeyDown={onKeyDown}
         />
       </div>
-      <div className="options" id="palette-results" role="listbox" aria-label="Results" hidden={results.length === 0} ref={list}>
+      {/* Announced from here because the rest of the page is hidden from screen readers while the dialog is open. */}
+      <p className="sr" role="status">{status}</p>
+      {/* A scrolling list is a Tab stop in some browsers unless it opts out. */}
+      <div className="options" id="palette-results" role="listbox" aria-label="Results" tabIndex={-1} hidden={results.length === 0} ref={list}>
         {results.map((r) => (
           <div
             className="option"
