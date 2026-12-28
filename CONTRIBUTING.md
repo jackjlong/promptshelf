@@ -34,29 +34,35 @@ This checks fields, placeholders, access rules, and duplicates across the whole 
 
 ### 3. Test
 
-Run every new or materially changed prompt, workflow, or skill before it is published, including ones that only link to an external source. A change is material if it could alter what the AI does, such as new instructions, placeholders, or a different linked version. Fixing a tag or a typo usually isn't.
+Every new or materially changed prompt, workflow, or skill must prove useful on a real project before it is published, including ones that only link to an external source. Running without errors is not enough, and invented examples or demos don't count.
 
-1. **Choose inputs.** Use realistic examples that are safe to share. Run anything that changes files or systems in a disposable copy.
-2. **Write down the expected outcome first.** Make it specific enough that someone else could say whether the output met it.
-3. **Run the final wording.** Use exactly what people will copy, with the placeholders filled in. For a link, run the prompt or skill at its source.
-4. **Check the output.** Compare it with the expected outcome, and verify its facts, code, and claimed actions yourself. The AI saying it succeeded is not proof.
+A change is material if it could alter what the AI does, such as new instructions, placeholders, or a different linked version. Fixing a tag or a typo usually isn't.
+
+1. **Start with a current need.** Pick a real project and something it needs now. Before the run, write down how you will use the result and what it must contain to be useful.
+2. **Run the final wording.** Use exactly what people will copy, with real project inputs in the placeholders. For a link, run the prompt or skill at its source. If it changes files or systems, work on a branch or disposable copy of the project.
+3. **Verify the result.** It must be a deliverable you can use or a decision you can act on. Check its facts, code, and claimed actions yourself; the AI saying it succeeded is not proof.
+4. **Show the benefit.** Point to what improved in the project, such as a confirmed bug fixed, a document put to use, or a decision made.
 5. **Fix and repeat.** After any material change, run the new wording again.
 
-If you can't access or run it, or it doesn't meet the expected outcome, leave it as a draft and say why.
+If no project needs it now, you can't run it, or the result isn't useful, leave it as a draft and say why.
 
-Record each resource's test in the pull request, or in a review note linked from it:
+**Who tests:** Outside contributors can test on their own project and submit the resource as a draft with that record. You don't need access to a maintainer's project. Before publishing, the maintainer, or an agent working for them, repeats the test on a maintainer project and adds a second record.
+
+Record each test in the pull request, or in a review note linked from it:
 
 ```md
 **Resource:** ID, plus the source version or commit for a link
 **Date:**
 **Model and tool:** with versions, if known
-**Inputs:**
-**Expected outcome:** written before the run
-**Result:** what happened, how you checked it, and any failed runs and fixes
+**Project and need:** whose project, and what it needed
+**Intended use and expected result:** written before the run
+**Inputs:** sanitized
+**Result:** what it produced, how you verified it, and any failed runs and fixes
+**Benefit:** what was used or decided, and what improved
 **Limits:** what you did not test
 ```
 
-Include enough detail for someone else to repeat the test. Pull requests are public, so remove secrets and private data, and quote only what you may share.
+Pull requests and review notes are public. Keep private outputs, code, and data out of them, and describe a private project in general terms. Give enough detail for someone to repeat the test on a similar project.
 
 Some existing resources were added before this rule. Don't describe a resource as tested unless it has a test record.
 
@@ -66,7 +72,7 @@ Read each file and check it yourself:
 
 - **Useful:** It solves a specific, recurring task and adds something the library lacks.
 - **Clear:** It says what to do, what to return, and what to do when information is missing.
-- **Tested:** You read the full prompt or linked source, and its test record matches the final wording.
+- **Tested:** You read the full prompt or linked source, and its test record matches the final wording and shows a real benefit.
 - **Reusable:** Values that change are `{{placeholders}}` with descriptive names. `tools` lists only tools it depends on.
 - **Accurate:** The title and description match what it does, without inflated claims.
 - **Safe:** It contains no private data, hidden instructions, or unexplained destructive steps.
@@ -74,9 +80,9 @@ Read each file and check it yourself:
 
 ### 5. Publish
 
-Once the test passes, change `status: draft` to `status: published` in the file, then run `npm run validate` again. The importer writes the value in quotes, which is also fine. There is no publish command.
+Only the maintainer, or an agent working for them, publishes. Once the test on a maintainer project passes, change `status: draft` to `status: published` in the file, then run `npm run validate` again. The importer writes the value in quotes, which is also fine. There is no publish command.
 
-Before merging, someone who didn't write or test the resource checks it and its test record. You don't need to find a reviewer; the maintainer arranges this.
+Before merging, someone who didn't write or test the resource checks it and its test records. The maintainer arranges this.
 
 `published` means the resource is included in the next site build. The site has no live deployment yet.
 

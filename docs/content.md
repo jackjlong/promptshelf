@@ -38,7 +38,7 @@ Explain what {{function}} does, including its inputs, output, and side effects.
 | `author` | Yes | Creator's name; `PromptShelf` for originals |
 | `license` | Yes | License name; `CC0-1.0` for originals |
 | `variables` | Yes | Every variable name used in the body, or `[]` |
-| `status` | Yes | `draft` or `published`. [Test it](../CONTRIBUTING.md#3-test) before publishing |
+| `status` | Yes | `draft` or `published`. [Test it on a real project](../CONTRIBUTING.md#3-test) before publishing |
 | `access` | Yes | `full` or `link` |
 | `featured` | No | Illustrated slot: `review` or `trace` |
 
