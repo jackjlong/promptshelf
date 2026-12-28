@@ -23,7 +23,7 @@ AI-assisted creation and social media imports are outside the first release.
 
 ## Contribute
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers adding a resource, quality criteria, attribution, and licensing. A person reviews usefulness, sources, and reuse permissions before anything is published.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers adding a resource, quality criteria, attribution, and licensing. New and materially changed resources must [prove useful on a real project](CONTRIBUTING.md#3-test) before they are published, and a person reviews usefulness, sources, and reuse permissions.
 
 **Drafts are public.** They stay off the site, but anyone can read them in this repository.
 
